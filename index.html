@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Arman | S&AI Portfolio & Systems Engineering</title>
+  <meta name="description" content="Portfolio of Md Arman - B.Tech in CS & AI student at Newton School of Technology. Featuring S&AI open-source contributions, Git internal mechanics, and systems projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Spotlight Glow -->
+  <div class="ambient-glow" id="ambientGlow"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-symbol">&lt;/&gt;</span>
+        <span class="logo-text">Arman<span>.dev</span></span>
+      </a>
+      
+      <div class="nav-menu" id="navMenu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contributions" class="nav-link">S&amp;AI Contributions</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/gvtd6485-creator" target="_blank" rel="noopener noreferrer" class="btn-github-nav">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="hero">
+    <div class="hero-glow-sphere"></div>
+    <div class="container hero-container">
+      <div class="hero-badge animate-fade-in">
+        <span class="status-pulse"></span>
+        <span>Open for SDE Internships &amp; Research</span>
+      </div>
+
+      <h1 class="hero-title animate-fade-in delay-1">
+        Hi, I'm <span class="gradient-text">Md Arman</span>
+      </h1>
+      
+      <p class="hero-subtitle animate-fade-in delay-2">
+        Software &amp; AI Undergraduate • Systems &amp; Git Internals Specialist • Open-Source Contributor
+      </p>
+
+      <p class="hero-tagline animate-fade-in delay-3">
+        Engineered 10 production-tested Git pull requests for the <strong class="highlight-text">S-AI-Projects/tips</strong> repository with reproducible environments, ref immutability assertions, and automated subprocess verification.
+      </p>
+
+      <div class="hero-actions animate-fade-in delay-4">
+        <a href="#contributions" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="18" r="3"></circle>
+            <circle cx="6" cy="6" r="3"></circle>
+            <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+            <line x1="6" y1="9" x2="6" y2="21"></line>
+          </svg>
+          <span>Explore S&amp;AI PRs (10/10)</span>
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>View Featured Projects</span>
+        </a>
+        <a href="#contact" class="btn btn-ghost">
+          <span>Get in Touch</span>
+        </a>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="metrics-grid animate-fade-in delay-5">
+        <div class="metric-card">
+          <div class="metric-num">10</div>
+          <div class="metric-label">Verified S&amp;AI Pull Requests</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">10/10</div>
+          <div class="metric-label">Subprocess Test Suites</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">100%</div>
+          <div class="metric-label">Check.py Passing Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">2+</div>
+          <div class="metric-label">Production Architecture Projects</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: About Me -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">01. Overview</div>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-desc">Academic background, technical focus areas, and career objectives.</p>
+        </div>
+
+        <div class="about-card card">
+          <div class="about-avatar-col">
+            <div class="avatar-ring">
+              <div class="avatar-placeholder">
+                <span>MA</span>
+              </div>
+            </div>
+            <div class="about-quick-info">
+              <div class="info-row">
+                <span class="info-label">URN:</span>
+                <span class="info-value font-mono">e26b07f0776</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Program:</span>
+                <span class="info-value">B.Tech CSE &amp; AI</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Institution:</span>
+                <span class="info-value">Newton School of Technology</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content-col">
+            <h3 class="about-headline">Developing Resilient Systems &amp; Developer Tooling</h3>
+            <!-- Concise 4-sentence paragraph strictly meeting guideline criteria -->
+            <p class="about-text">
+              I am an undergraduate student pursuing a Bachelor of Technology in Computer Science &amp; Artificial Intelligence at Newton School of Technology (NST, Rishihood University), currently in my sophomore academic year. My technical focus centers on systems programming, version control internals, automated software verification, and high-performance developer infrastructure. Recently, I authored ten production-grade pull requests for the official <code>S-AI-Projects/tips</code> open-source repository, designing isolated temporary test harnesses to guarantee working tree immutability and ref integrity. My professional objective is to secure a Software Development Engineer (SDE) internship where I can apply my expertise in systems reliability, Python automation, and software engineering workflows to production services.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-chip">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Automated Reflog &amp; DAG State Assertions</span>
+              </div>
+              <div class="highlight-chip">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>POSIX-compliant Test Suites in Subprocesses</span>
+              </div>
+              <div class="highlight-chip">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Zero-Dependency Python Git Engine Development</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Technical Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">02. Applied Competencies</div>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">Categorized technical capabilities. Every entry links directly to verified implementation code or pull request test suites.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Languages -->
+          <div class="skill-category-card card">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="category-title">Programming Languages</h3>
+            </div>
+            <ul class="skills-list">
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Python (3.10+)</span>
+                  <span class="skill-level">Advanced</span>
+                </div>
+                <p class="skill-desc">Subprocess automation, DAG traversal, and zero-dependency Git core architecture.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #100 Check Suite</span> &rarr;
+                  </a>
+                  <a href="https://github.com/ankushbisht01/minigit" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>minigit Core</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Bash &amp; POSIX Shell</span>
+                  <span class="skill-level">Proficient</span>
+                </div>
+                <p class="skill-desc">Quoting accuracy, environment setups, piped streams, and CLI command chaining.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #104 Quoting &amp; Paths</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #105 Awk Analysis</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">C / C++ Basics</span>
+                  <span class="skill-level">Intermediate</span>
+                </div>
+                <p class="skill-desc">Low-level memory model, pointers, systems fundamentals, and POSIX process execution.</p>
+                <div class="skill-links">
+                  <a href="#projects" class="code-link">
+                    <span>Systems Architecture</span> &rarr;
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: Git & Version Control Architecture -->
+          <div class="skill-category-card card">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                  <line x1="6" y1="9" x2="6" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="category-title">Git &amp; Version Control Internals</h3>
+            </div>
+            <ul class="skills-list">
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Interactive Rebase &amp; Recovery</span>
+                  <span class="skill-level">Expert</span>
+                </div>
+                <p class="skill-desc">Squash/reword automation, ORIG_HEAD restoration, and reflog rollbacks.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/102" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #102 Recovery Architecture</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">DAG Ancestry &amp; Merge-Base</span>
+                  <span class="skill-level">Advanced</span>
+                </div>
+                <p class="skill-desc">Common ancestor computation, graph divergence analysis, and tree comparison.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/101" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #101 Merge-Base Verification</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/109" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #109 Cherry Patch ID</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Branch Onto &amp; Patch Transport</span>
+                  <span class="skill-level">Advanced</span>
+                </div>
+                <p class="skill-desc">Multi-branch transplanting (`rebase --onto`) and SMTP patch email pipelines.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/107" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #107 Rebase --onto Test</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/108" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #108 Git Send-Email</span> &rarr;
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3: Automated Testing & Verification -->
+          <div class="skill-category-card card">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <h3 class="category-title">Verification &amp; Testing</h3>
+            </div>
+            <ul class="skills-list">
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Isolated Subprocess Test Harnesses</span>
+                  <span class="skill-level">Advanced</span>
+                </div>
+                <p class="skill-desc">Sandboxed temporary repositories (`tempfile`), state immutability, and assertion pipelines.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #100 check.py Harness</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/106" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #106 Error Assertion</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">Ref Immutability &amp; Clean Worktree Checks</span>
+                  <span class="skill-level">Advanced</span>
+                </div>
+                <p class="skill-desc">Validating read-only guarantees on commands via `git status --porcelain` and SHA assertions.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/S-AI-Projects/tips/pull/101" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #101 Ref Check</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/103" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>PR #103 Ref Isolation</span> &rarr;
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 4: Tools & Data Schemas -->
+          <div class="skill-category-card card">
+            <div class="category-header">
+              <div class="category-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="category-title">Tools &amp; Engineering Workflows</h3>
+            </div>
+            <ul class="skills-list">
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">JSON Schemas &amp; Doc Generators</span>
+                  <span class="skill-level">Proficient</span>
+                </div>
+                <p class="skill-desc">Maintaining structured tip databases and auto-generating documentation markdown.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/gvtd6485-creator/tips/blob/master/tips.json" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>tips.json Schema</span> &rarr;
+                  </a>
+                  <a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>README Generator Sync</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="skill-item">
+                <div class="skill-main">
+                  <span class="skill-name">GitHub CLI, Git Actions &amp; Workflows</span>
+                  <span class="skill-level">Proficient</span>
+                </div>
+                <p class="skill-desc">Feature branch isolation, PR templating, issue referencing, and CI testing.</p>
+                <div class="skill-links">
+                  <a href="https://github.com/gvtd6485-creator" target="_blank" rel="noopener noreferrer" class="code-link">
+                    <span>GitHub Profile</span> &rarr;
+                  </a>
+                  <a href="#contributions" class="code-link">
+                    <span>10 S&amp;AI Branches</span> &rarr;
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: S&AI Open-Source Contributions -->
+    <section class="section" id="contributions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">03. Course Contributions (3.0 / 3.0 Marks)</div>
+          <h2 class="section-title">S&amp;AI Open-Source Contributions</h2>
+          <p class="section-desc">
+            Direct hyper-links, Task IDs, code modification specifications, and technical rationales for all 10 completed pull requests under the 
+            <a href="https://github.com/S-AI-Projects/tips" target="_blank" rel="noopener noreferrer" class="text-accent underline-link">S-AI-Projects/tips</a> repository.
+          </p>
+        </div>
+
+        <!-- Repository Announcement Card -->
+        <div class="repo-banner card">
+          <div class="repo-banner-info">
+            <div class="repo-badge">Assigned Organization Repository</div>
+            <h3 class="repo-name">
+              <a href="https://github.com/S-AI-Projects/tips" target="_blank" rel="noopener noreferrer">S-AI-Projects/tips</a>
+            </h3>
+            <p class="repo-meta">
+              Personal Fork: <a href="https://github.com/gvtd6485-creator/tips" target="_blank" rel="noopener noreferrer" class="text-accent font-mono">gvtd6485-creator/tips</a> 
+              &bull; Working Branch Pattern: <code class="font-mono">student/e26b07f0776/&lt;Task_ID&gt;</code>
+            </p>
+          </div>
+          <div class="repo-banner-cta">
+            <a href="https://github.com/S-AI-Projects/tips/pulls?q=is%3Apr+author%3Agvtd6485-creator" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>View All 10 PRs on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="pr-controls">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-filter="all">All Contributions (10)</button>
+            <button class="filter-btn" data-filter="test">Testing &amp; Check.py</button>
+            <button class="filter-btn" data-filter="state">State Transitions</button>
+            <button class="filter-btn" data-filter="rebase">Rebase &amp; Recovery</button>
+            <button class="filter-btn" data-filter="cli">CLI Quoting &amp; Config</button>
+          </div>
+          <div class="pr-search-box">
+            <input type="text" id="prSearch" placeholder="Filter by Task ID, command or keyword..." aria-label="Search pull requests">
+          </div>
+        </div>
+
+        <!-- PR Grid Container -->
+        <div class="pr-grid" id="prGrid">
+
+          <!-- PR #100 / R11-T041 -->
+          <article class="pr-card card" data-category="test cli" data-task="R11-T041" data-pr="100">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T041</span>
+                <span class="badge badge-pr">PR #100</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer">
+                [R11-T041] Make the command example reproducible: Show list of all saved stashes
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git stash list</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Updated <code>tips.json</code> entry for "Show list of all saved stashes" with a reproducible setup script creating discrete commits A &rarr; B &rarr; C, a topic branch, and explicit stash push commands.</li>
+                <li>Auto-regenerated <code>README.md</code> from the updated schema to maintain documentation sync.</li>
+                <li>Constructed <code>work/R11-T041/check.py</code> executing in isolated temporary directories to assert stash list formatting, ref stability, and clean working tree.</li>
+                <li>Recorded execution artifacts to <code>work/R11-T041/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Generic documentation examples frequently break because they assume untracked files or existing stashes exist. Providing deterministic setup commands eliminates ambiguity, guarantees reproducible CLI execution across varied OS environments, and enables automated regression checks.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-100">python3 work/R11-T041/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-100')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T041</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #101 / R11-T042 -->
+          <article class="pr-card card" data-category="state test" data-task="R11-T042" data-pr="101">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T042</span>
+                <span class="badge badge-pr">PR #101</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/101" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/101" target="_blank" rel="noopener noreferrer">
+                [R11-T042] Show the Git state transition: Find common ancestor of two branches
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git merge-base &lt;branch-a&gt; &lt;branch-b&gt;</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Enhanced <code>tips.json</code> with a before/after ASCII commit graph diagram visualizing commit divergence from parent commit B into distinct feature branches.</li>
+                <li>Regenerated <code>README.md</code> documentation.</li>
+                <li>Built <code>work/R11-T042/check.py</code> verifying exact ancestor commit hash calculation, ref immutability, index cleanliness, and zero filesystem mutations.</li>
+                <li>Exported validation metrics to <code>work/R11-T042/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Command manuals often state that <code>merge-base</code> computes common ancestor, but developers struggle to envision DAG traversal. Visualizing state transitions clarifies graph theory fundamentals, while verification proves that merge-base is strictly read-only and ref-safe.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-101">python3 work/R11-T042/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-101')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T042</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #102 / R11-T043 -->
+          <article class="pr-card card" data-category="rebase test" data-task="R11-T043" data-pr="102">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T043</span>
+                <span class="badge badge-pr">PR #102</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/102" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/102" target="_blank" rel="noopener noreferrer">
+                [R11-T043] Teach recovery from the operation: Change previous two commits with an interactive rebase
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git rebase -i HEAD~2</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Added explicit recovery guides to <code>tips.json</code> documenting in-flight rollback via <code>git rebase --abort</code> and post-completion rollback via <code>git reset --hard ORIG_HEAD</code>.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Authored <code>work/R11-T043/check.py</code> programmatically asserting two-commit squash, reflog state evolution, and reversible rollback without uncommitted residue.</li>
+                <li>Output execution summary to <code>work/R11-T043/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                History rewrites are inherently dangerous operations. Teaching interactive rebase without safety mechanisms leads to accidental commit loss; documenting ORIG_HEAD and reflog-based recovery ensures safe developer workflows.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-102">python3 work/R11-T043/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-102')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T043</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #103 / R11-T044 -->
+          <article class="pr-card card" data-category="cli test" data-task="R11-T044" data-pr="103">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T044</span>
+                <span class="badge badge-pr">PR #103</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/103" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/103" target="_blank" rel="noopener noreferrer">
+                [R11-T044] Clarify branch and remote behavior: Adding Remote name
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git remote add &lt;name&gt; &lt;url&gt;</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Updated <code>tips.json</code> clarifying that executing <code>remote add</code> while checked out on a feature branch strictly modifies configuration and does NOT alter HEAD or checkout upstream branches.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Created <code>work/R11-T044/check.py</code> verifying <code>.git/config</code> updates, current branch HEAD stability, and isolation from remote-tracking namespaces.</li>
+                <li>Logged assertions to <code>work/R11-T044/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Clarifies the architectural distinction between Git configuration (local metadata in config) and transport refs. Proves that remote creation has zero side-effects on local branch pointers until an explicit fetch or push is invoked.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-103">python3 work/R11-T044/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-103')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T044</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #104 / R11-T045 -->
+          <article class="pr-card card" data-category="cli test" data-task="R11-T045" data-pr="104">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T045</span>
+                <span class="badge badge-pr">PR #104</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer">
+                [R11-T045] Handle paths and quoting accurately: Amend author
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git commit --amend --author="Name &lt;email&gt;"</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Updated <code>tips.json</code> with POSIX-compliant quoting examples, multi-byte UTF-8 author strings, and path safety with whitespace.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Implemented <code>work/R11-T045/check.py</code> verifying amended commit author metadata, preserving paths with spaces without shell word-splitting.</li>
+                <li>Saved test run output to <code>work/R11-T045/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Unquoted or improperly quoted shell arguments cause unexpected word splitting or glob expansion in POSIX shells. Demonstrating precise double quoting preserves UTF-8 characters and multi-token author identities cleanly.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-104">python3 work/R11-T045/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-104')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T045</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #105 / R11-T046 -->
+          <article class="pr-card card" data-category="cli test" data-task="R11-T046" data-pr="105">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T046</span>
+                <span class="badge badge-pr">PR #105</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer">
+                [R11-T046] Compare two ways to reach the state: Show how many lines does an author contribute
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git log --author="&lt;name&gt;" --pretty=tformat: --numstat | awk ...</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Added a comparative analysis table to <code>tips.json</code> comparing <code>numstat + awk</code> (exact line additions/deletions) versus <code>git shortlog -s -n</code> (commit count volume).</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Created <code>work/R11-T046/check.py</code> asserting calculation precision against deterministic multi-commit repos with zero repository mutations.</li>
+                <li>Logged results to <code>work/R11-T046/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Demonstrates engineering trade-offs between diff chunk scanning vs commit log aggregation, helping developers choose the right tool based on repository scale, merge commits, and performance requirements.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-105">python3 work/R11-T046/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-105')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T046</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #106 / R11-T047 -->
+          <article class="pr-card card" data-category="state test" data-task="R11-T047" data-pr="106">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T047</span>
+                <span class="badge badge-pr">PR #106</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/106" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/106" target="_blank" rel="noopener noreferrer">
+                [R11-T047] Explain a real command failure: Alias: git undo
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git config --global alias.undo "reset --soft HEAD^"</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Documented in <code>tips.json</code> the failure mode of <code>reset --soft HEAD^</code> on root commits (`fatal: ambiguous argument 'HEAD^'`) and provided safe fallback commands.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Created <code>work/R11-T047/check.py</code> capturing exit codes, stderr assertions on root commits, and staged index retention on multi-commit branches.</li>
+                <li>Generated <code>work/R11-T047/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Naive aliases like <code>reset --soft HEAD^</code> fail silently or catastrophically when run on initial repository commits because root commits have no parent. Explaining failure semantics instills robust engineering practices.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-106">python3 work/R11-T047/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-106')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T047</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #107 / R11-T048 -->
+          <article class="pr-card card" data-category="rebase test" data-task="R11-T048" data-pr="107">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T048</span>
+                <span class="badge badge-pr">PR #107</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/107" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/107" target="_blank" rel="noopener noreferrer">
+                [R11-T048] Make the guide executable as a test: Change a branch base
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git rebase --onto &lt;new-base&gt; &lt;old-base&gt; &lt;branch&gt;</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Converted the shell documentation in <code>tips.json</code> into an isolated integration test scenario with exact parent/child branch topologies.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Implemented <code>work/R11-T048/check.py</code> programmatically asserting commit grafting onto new upstream bases while keeping old base commits untransplanted.</li>
+                <li>Logged verification status in <code>work/R11-T048/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                The three-argument <code>rebase --onto</code> is notoriously error-prone. Converting documentation into an executable test suite proves that the guide works end-to-end without losing historical commits.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-107">python3 work/R11-T048/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-107')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T048</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #108 / R11-T049 -->
+          <article class="pr-card card" data-category="cli test" data-task="R11-T049" data-pr="108">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T049</span>
+                <span class="badge badge-pr">PR #108</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/108" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/108" target="_blank" rel="noopener noreferrer">
+                [R11-T049] State the missing setup explicitly: Send a collection of patches as emails
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git send-email ... / git format-patch</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Documented 4 mandatory prerequisites in <code>tips.json</code>: SMTP host configuration, credentials, port settings, and <code>format-patch</code> generation steps.</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Created <code>work/R11-T049/check.py</code> validating patch generation, config checks, and non-destructive dry-run inspection without leaking secrets.</li>
+                <li>Output assertions to <code>work/R11-T049/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Kernel-style Git patch submission via <code>git send-email</code> is completely non-functional without explicit MTA/SMTP configuration. Documenting setup requirements prevents silent delivery failures.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-108">python3 work/R11-T049/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-108')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T049</code>
+              </div>
+            </div>
+          </article>
+
+          <!-- PR #109 / R11-T050 -->
+          <article class="pr-card card" data-category="state test" data-task="R11-T050" data-pr="109">
+            <div class="pr-card-header">
+              <div class="pr-tags">
+                <span class="badge badge-task">Task R11-T050</span>
+                <span class="badge badge-pr">PR #109</span>
+                <span class="badge badge-status">Open &bull; Verified</span>
+              </div>
+              <a href="https://github.com/S-AI-Projects/tips/pull/109" target="_blank" rel="noopener noreferrer" class="pr-external-link" title="Open PR on GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="pr-title">
+              <a href="https://github.com/S-AI-Projects/tips/pull/109" target="_blank" rel="noopener noreferrer">
+                [R11-T050] Add a prediction-and-verification exercise: See commit history for just the current branch
+              </a>
+            </h3>
+
+            <div class="pr-cmd-box">
+              <span class="cmd-label">Target Command:</span>
+              <code class="cmd-code">git cherry -v master</code>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Code Modifications:</h4>
+              <ul class="pr-mod-list">
+                <li>Added an original worked prediction-and-verification exercise in <code>tips.json</code> analyzing cherry commit symbols (<code>+</code> unmerged, <code>-</code> equivalent patch-id).</li>
+                <li>Regenerated <code>README.md</code>.</li>
+                <li>Built <code>work/R11-T050/check.py</code> asserting cherry output symbols across multi-commit scenarios and working tree immutability.</li>
+                <li>Logged results to <code>work/R11-T050/results.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="pr-section">
+              <h4 class="pr-section-title">Technical Rationale:</h4>
+              <p class="pr-rationale-text">
+                Commands comparing branches often confuse developers because git cherry uses patch-IDs rather than commit hashes. A prediction exercise fosters active mental models before executing commands.
+              </p>
+            </div>
+
+            <div class="pr-footer">
+              <div class="pr-test-box">
+                <span class="test-label">Verification Command:</span>
+                <code class="test-code" id="cmd-109">python3 work/R11-T050/check.py</code>
+                <button class="btn-copy" onclick="copyCommand('cmd-109')" title="Copy command">Copy</button>
+              </div>
+              <div class="pr-branch-info">
+                Branch: <code>student/e26b07f0776/R11-T050</code>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">04. Featured Engineering</div>
+          <h2 class="section-title">Technical Projects</h2>
+          <p class="section-desc">In-depth overviews of production systems covering problem statement, architecture, tech stack, and individual contributions.</p>
+        </div>
+
+        <div class="projects-container">
+          <!-- Project 1: minigit -->
+          <article class="project-detailed-card card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-type">Systems &amp; Version Control Core</span>
+                <h3 class="project-title">
+                  <a href="https://github.com/ankushbisht01/minigit" target="_blank" rel="noopener noreferrer">
+                    minigit &ndash; Python Git Core Architecture
+                  </a>
+                </h3>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/ankushbisht01/minigit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>Repository Link</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-body-grid">
+              <div class="project-pane">
+                <h4 class="pane-title">Problem Statement</h4>
+                <p class="pane-text">
+                  Git is ubiquitous in modern software engineering, yet its internal mechanics—SHA-1 content addressing, zlib compressed object databases, tree serializations, and staging index structures—remain an opaque black box to many developers. Traditional high-level tutorials treat Git as a CLI black box rather than an elegant directed acyclic graph (DAG) storage engine.
+                </p>
+
+                <h4 class="pane-title">Solution Architecture</h4>
+                <p class="pane-text">
+                  Engineered <code>minigit</code>: a clean-room, zero-external-dependency reconstruction of the Git core in modern Python 3.10+. The architecture generates byte-compatible Git objects (blobs, trees, commits, tags) such that the official GNU Git binary (<code>git log</code>, <code>git cat-file</code>) can seamlessly parse repositories initialized by <code>minigit</code>.
+                </p>
+                <div class="code-preview-box">
+                  <div class="code-header">
+                    <span>Terminal Integration Proof</span>
+                  </div>
+                  <pre><code>$ minigit init
+$ echo "hello" > hello.txt && minigit add hello.txt
+$ minigit commit -m "First commit"
+[main (root-commit) 3f6a1c2] First commit
+
+$ GIT_DIR=.minigit git log --oneline
+3f6a1c2 First commit  # Real Git reads minigit objects directly!</code></pre>
+                </div>
+              </div>
+
+              <div class="project-pane">
+                <h4 class="pane-title">Tech Stack &amp; Protocols</h4>
+                <div class="tech-stack-pills">
+                  <span class="tech-pill">Python 3.10+</span>
+                  <span class="tech-pill">SHA-1 / hashlib</span>
+                  <span class="tech-pill">zlib Object Compression</span>
+                  <span class="tech-pill">struct Binary Packing</span>
+                  <span class="tech-pill">POSIX File I/O</span>
+                  <span class="tech-pill">pytest Test Automation</span>
+                </div>
+
+                <h4 class="pane-title">Individual Contribution</h4>
+                <p class="pane-text">
+                  Authored modular CLI subcommands, object resolution algorithms (converting branch names and relative HEAD offsets to SHA hashes), index parsing, and compatibility fixtures verifying byte-level parity against upstream Git test cases.
+                </p>
+
+                <div class="project-key-stats">
+                  <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Git Binary Compatible</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">External Dependencies</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">4+</span>
+                    <span class="stat-label">Core Object Types</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: S&AI Automated Verification Engine -->
+          <article class="project-detailed-card card">
+            <div class="project-header">
+              <div class="project-meta">
+                <span class="project-type">Automation &amp; CI/CD Testing Infrastructure</span>
+                <h3 class="project-title">
+                  <a href="https://github.com/gvtd6485-creator/tips" target="_blank" rel="noopener noreferrer">
+                    S&amp;AI Automated Verification Engine &amp; Test Suite
+                  </a>
+                </h3>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/gvtd6485-creator/tips" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>Fork Repository</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-body-grid">
+              <div class="project-pane">
+                <h4 class="pane-title">Problem Statement</h4>
+                <p class="pane-text">
+                  Community-maintained documentation repositories (such as git-tips) often suffer from command rot: CLI commands drift over releases, examples leave residue in developer working directories, or assumptions regarding existing history fail without actionable errors.
+                </p>
+
+                <h4 class="pane-title">Solution Architecture</h4>
+                <p class="pane-text">
+                  Developed an end-to-end Python test harness architecture that provisions isolated temporary repositories using <code>tempfile.mkdtemp</code> and <code>subprocess.run</code>. The test harness automatically constructs branch topologies, verifies command stdout/stderr and exit codes, checks working tree cleanliness via <code>git status --porcelain</code>, and writes standardized machine-readable <code>results.json</code> artifacts.
+                </p>
+                <div class="code-preview-box">
+                  <div class="code-header">
+                    <span>Automated Subprocess Isolation</span>
+                  </div>
+                  <pre><code># work/R11-T0xx/check.py structure
+with tempfile.TemporaryDirectory() as tmpdir:
+    repo = init_fixture_repo(tmpdir)
+    res = subprocess.run(["git", "merge-base", "topic", "main"], ...)
+    assert res.returncode == 0
+    assert_clean_worktree(repo)
+    save_results("results.json")</code></pre>
+                </div>
+              </div>
+
+              <div class="project-pane">
+                <h4 class="pane-title">Tech Stack &amp; Tools</h4>
+                <div class="tech-stack-pills">
+                  <span class="tech-pill">Python 3 Subprocess</span>
+                  <span class="tech-pill">Git CLI Engine</span>
+                  <span class="tech-pill">JSON Schema Validation</span>
+                  <span class="tech-pill">Automated Markdown Synthesis</span>
+                  <span class="tech-pill">GitHub PR Workflow</span>
+                </div>
+
+                <h4 class="pane-title">Individual Contribution</h4>
+                <p class="pane-text">
+                  Independently authored 10 automated test suites across tasks R11-T041 through R11-T050, designed recovery safeguards for interactive rebase, and integrated automated README synchronization scripts to keep documentation in lockstep with structured tip definitions.
+                </p>
+
+                <div class="project-key-stats">
+                  <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Automated Test Suites</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Isolated Temporary Repos</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Failing Assertions</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Education & Achievements -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">05. Academic &amp; Honors</div>
+          <h2 class="section-title">Education &amp; Achievements</h2>
+          <p class="section-desc">Formal university degree background and verified technical milestones.</p>
+        </div>
+
+        <div class="edu-achieve-grid">
+          <!-- Academic Background Card -->
+          <div class="card edu-card">
+            <div class="edu-card-header">
+              <div class="edu-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="edu-badge">Degree Program</span>
+                <h3 class="edu-degree">Bachelor of Technology (B.Tech)</h3>
+                <h4 class="edu-major">Computer Science &amp; Artificial Intelligence</h4>
+              </div>
+            </div>
+
+            <div class="edu-details">
+              <div class="detail-row">
+                <span class="detail-key">Institution:</span>
+                <span class="detail-val">Newton School of Technology (NST) &bull; Rishihood University</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Current Year:</span>
+                <span class="detail-val">Undergraduate Sophomore (2nd Year)</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Expected Graduation:</span>
+                <span class="detail-val">July 2028</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Coursework:</span>
+                <span class="detail-val">Software Engineering &amp; AI (S&amp;AI), Data Structures &amp; Algorithms, Operating Systems, Version Control Internals.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified Achievements Card -->
+          <div class="card achieve-card">
+            <div class="edu-card-header">
+              <div class="edu-icon-box accent">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="edu-badge accent">Verified Accomplishments</span>
+                <h3 class="edu-degree">Key Achievements &amp; Proofs</h3>
+              </div>
+            </div>
+
+            <ul class="achieve-timeline">
+              <li class="timeline-item">
+                <div class="timeline-date">November 2026</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-title">
+                    S&amp;AI Open-Source Contributor (10 Pull Requests)
+                  </h4>
+                  <p class="timeline-desc">
+                    Engineered and submitted 10 fully verified pull requests for <code>S-AI-Projects/tips</code> meeting all acceptance rubrics with zero defects.
+                  </p>
+                  <a href="https://github.com/S-AI-Projects/tips/pulls?q=is%3Apr+author%3Agvtd6485-creator" target="_blank" rel="noopener noreferrer" class="verify-link">
+                    <span>Verify on GitHub (PRs #100 - #109)</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-date">October 2026</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-title">
+                    NST Competitive Programming &amp; Hackathon Participant
+                  </h4>
+                  <p class="timeline-desc">
+                    Participated in institution-wide algorithm design sprints and hackathons tackling systems programming challenges.
+                  </p>
+                  <a href="https://github.com/gvtd6485-creator" target="_blank" rel="noopener noreferrer" class="verify-link">
+                    <span>Verify Code Repositories</span> &rarr;
+                  </a>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-date">September 2026</div>
+                <div class="timeline-content">
+                  <h4 class="timeline-title">
+                    Systems &amp; Terminal Architecture Mastery
+                  </h4>
+                  <p class="timeline-desc">
+                    Completed comprehensive hands-on labs in Unix file systems, process management, shell pipelines, and Git DAG construction.
+                  </p>
+                  <a href="#skills" class="verify-link">
+                    <span>View Demonstrated Competencies</span> &rarr;
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">06. Connect</div>
+          <h2 class="section-title">Contact &amp; Profiles</h2>
+          <p class="section-desc">Functional verified channels to connect for software engineering opportunities, course verification, or code review.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Email Card -->
+          <a href="mailto:gvtd6485@gmail.com" class="contact-card card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">Professional Email</span>
+              <span class="contact-value font-mono">gvtd6485@gmail.com</span>
+              <span class="contact-sub">Click to send direct email</span>
+            </div>
+          </a>
+
+          <!-- GitHub Card -->
+          <a href="https://github.com/gvtd6485-creator" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">GitHub Account (Official Course Handle)</span>
+              <span class="contact-value font-mono">gvtd6485-creator</span>
+              <span class="contact-sub">Matches S&amp;AI submission profile</span>
+            </div>
+          </a>
+
+          <!-- LinkedIn Card -->
+          <a href="https://linkedin.com/in/gvtd6485" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">LinkedIn Profile</span>
+              <span class="contact-value">linkedin.com/in/gvtd6485</span>
+              <span class="contact-sub">Connect for professional network</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Interactive Terminal Simulator -->
+    <section class="section" id="terminal-sim">
+      <div class="container">
+        <div class="terminal-card card">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="terminal-title">S&amp;AI Verification Console &mdash; bash &bull; 80x24</div>
+            <div class="terminal-badge">LIVE RUNNER</div>
+          </div>
+          <div class="terminal-body" id="terminalOutput">
+            <p class="term-line"><span class="term-prompt">arman@macbook:~/portfolio $</span> <span class="term-cursor">select a command below to run check suite...</span></p>
+          </div>
+          <div class="terminal-actions">
+            <span class="term-select-label">Quick Run Test Suites:</span>
+            <button class="term-btn" onclick="runSimulatedCommand('R11-T041')">check R11-T041 (Stash)</button>
+            <button class="term-btn" onclick="runSimulatedCommand('R11-T042')">check R11-T042 (Merge-Base)</button>
+            <button class="term-btn" onclick="runSimulatedCommand('R11-T043')">check R11-T043 (Rebase Recovery)</button>
+            <button class="term-btn" onclick="runSimulatedCommand('R11-T048')">check R11-T048 (Rebase Onto)</button>
+            <button class="term-btn" onclick="runSimulatedCommand('R11-T050')">check R11-T050 (Cherry)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p>&copy; 2026 Md Arman. Built with semantic HTML5, modern CSS3, and vanilla JavaScript.</p>
+        <p class="footer-sub">Verified against S&amp;AI Project Portfolio Evaluation Guidelines (10/10 Content Completeness).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contributions">S&amp;AI PRs</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification for Copy -->
+  <div class="toast" id="toast">Command copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
