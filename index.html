@@ -2012,7 +2012,7 @@ footer {
 .hero-portrait-frame {
   position: relative;
   width: 72px;
-  height: 94px;
+  height: 114px;
   border-radius: 14px;
   padding: 2px;
   background: var(--grad);
@@ -2026,20 +2026,20 @@ footer {
   height: 100%;
   border-radius: 12px;
   object-fit: cover;
-  object-position: 50% 8%;
+  object-position: 50% 12%;
   display: block;
   background: var(--bg-elevated);
   transition: transform 0.35s ease;
 }
 
 .hero-identity-tile:hover .svg-avatar-photo {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .profile-portrait-wrap {
   position: relative;
   width: 100%;
-  height: 365px;
+  height: 390px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-accent);
@@ -2047,24 +2047,37 @@ footer {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
 }
 
+.profile-portrait-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('arman.jpg') center/cover no-repeat;
+  filter: blur(22px) saturate(1.15) brightness(0.45);
+  transform: scale(1.14);
+  z-index: 0;
+}
+
 .profile-portrait-img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 6%;
+  object-fit: contain;
+  object-position: center top;
   display: block;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .profile-card:hover .profile-portrait-img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .profile-portrait-overlay {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 28px 14px 12px;
-  background: linear-gradient(to top, rgba(7, 8, 13, 0.9) 0%, rgba(7, 8, 13, 0.45) 55%, transparent 100%);
+  z-index: 2;
+  padding: 22px 14px 10px;
+  background: linear-gradient(to top, rgba(7, 8, 13, 0.92) 0%, rgba(7, 8, 13, 0.55) 55%, transparent 100%);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
