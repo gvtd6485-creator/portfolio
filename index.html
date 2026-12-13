@@ -65,32 +65,18 @@
   --shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
 }
 
-/* Cohesive Accent Mood Presets */
-[data-accent="cyan"] {
-  --accent: #06b6d4;
-  --accent-2: #38bdf8;
-  --accent-3: #10b981;
-  --border-accent: rgba(6, 182, 212, 0.5);
-  --grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  --grad-soft: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(59, 130, 246, 0.08) 100%);
+/* Tactile Micro-Grain Overlay for Liquid Glass Depth */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-[data-accent="emerald"] {
-  --accent: #10b981;
-  --accent-2: #06b6d4;
-  --accent-3: #34d399;
-  --border-accent: rgba(16, 185, 129, 0.5);
-  --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  --grad-soft: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(6, 182, 212, 0.08) 100%);
-}
-
-[data-accent="amber"] {
-  --accent: #f59e0b;
-  --accent-2: #fb7185;
-  --accent-3: #10b981;
-  --border-accent: rgba(245, 158, 11, 0.5);
-  --grad: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
-  --grad-soft: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(251, 113, 133, 0.08) 100%);
+[data-theme="light"] .noise-overlay {
+  opacity: 0.018;
 }
 
 /* ==========================================================================
@@ -496,6 +482,8 @@ button { font-family: inherit; color: inherit; }
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -505,7 +493,7 @@ button { font-family: inherit; color: inherit; }
   font-weight: 600;
   border: 1px solid var(--border);
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-primary {
@@ -513,6 +501,22 @@ button { font-family: inherit; color: inherit; }
   color: #fff;
   border-color: transparent;
   box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+}
+
+.btn-primary:hover::after {
+  left: 140%;
 }
 
 .btn-primary:hover {
@@ -1480,21 +1484,24 @@ footer {
   opacity: 1;
 }
 
-/* Scroll Reveal (Visible immediately if JS disabled; subtle lift with JS) */
+/* Scroll Reveal (Visible immediately if JS disabled; subtle blur-lift with JS) */
 .reveal {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
 }
 
 .js-ready .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px) scale(0.985);
+  filter: blur(5px);
 }
 
 .js-ready .reveal.in-view {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
 /* ==========================================================================
@@ -1690,40 +1697,30 @@ footer {
   animation: textShimmer 7s linear infinite;
 }
 
-.accent-cycle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-2);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.accent-cycle-btn:hover {
-  color: var(--text);
-  border-color: var(--border-accent);
-  background: rgba(139, 92, 246, 0.1);
-}
-
-.accent-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--grad);
-  box-shadow: 0 0 8px var(--accent);
-}
-
 .music-viz-canvas {
-  width: 46px;
-  height: 18px;
+  width: 62px;
+  height: 22px;
   display: block;
+}
+
+.music-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  transition: all 0.18s ease;
+}
+
+.music-close-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .back-top-btn {
@@ -1862,6 +1859,67 @@ footer {
   width: 100%;
   height: 100%;
   animation: spinSlow 18s linear infinite;
+}
+
+.svg-avatar-photo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1.5px solid var(--border-accent);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.32);
+  transition: transform 0.35s ease;
+}
+
+.hero-identity-tile:hover .svg-avatar-photo {
+  transform: scale(1.06);
+}
+
+.profile-portrait-wrap {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+}
+
+.profile-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-card:hover .profile-portrait-img {
+  transform: scale(1.04);
+}
+
+.profile-portrait-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(7, 8, 13, 0.9) 0%, rgba(7, 8, 13, 0.45) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.profile-portrait-overlay .profile-name {
+  color: #f8fafc;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.profile-portrait-overlay .profile-handle {
+  color: #38bdf8;
+  font-size: 0.72rem;
 }
 
 .svg-avatar-monogram {
@@ -2238,8 +2296,7 @@ footer {
 }
 
 @media (max-width: 1120px) {
-  .kbd-btn, #accentLabel { display: none; }
-  .accent-cycle-btn { padding: 0 9px; }
+  .kbd-btn { display: none; }
 }
 
 @media (max-width: 980px) {
@@ -2267,8 +2324,8 @@ footer {
 @media (max-width: 720px) {
   .nav-inner { padding: 0 12px; gap: 8px; }
   .nav-logo { font-size: 0.98rem; gap: 7px; }
-  .urn-pill, .kbd-btn, .music-vol, #navMusicLabel, #accentLabel { display: none; }
-  .music-nav-btn, .accent-cycle-btn { padding: 0 9px; }
+  .urn-pill, .kbd-btn, .music-vol, #navMusicLabel, #musicVizCanvas { display: none; }
+  .music-nav-btn { padding: 0 9px; }
   .music-widget {
     bottom: 14px;
     right: 14px;
@@ -2303,6 +2360,7 @@ footer {
 
 <div class="scroll-progress" id="scrollProgress"></div>
 <div class="bg-canvas"></div>
+<div class="noise-overlay" aria-hidden="true"></div>
 <canvas id="particleCanvas" aria-hidden="true"></canvas>
 <div class="aurora">
   <div class="aurora-blob aurora-1"></div>
@@ -2338,11 +2396,6 @@ footer {
 
       <button class="kbd-btn" id="cmdkTrigger" type="button" aria-label="Open command palette" title="Quick Actions (Cmd/Ctrl + K)">
         <span>⌘K</span>
-      </button>
-
-      <button class="accent-cycle-btn" id="accentCycleBtn" type="button" aria-label="Switch accent palette" title="Cycle Accent Theme (Shortcut: A)">
-        <span class="accent-swatch" aria-hidden="true"></span>
-        <span id="accentLabel">Aurora</span>
       </button>
 
       <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme (Shortcut: T)">
@@ -2415,7 +2468,7 @@ footer {
                 </defs>
                 <circle cx="50" cy="50" r="45" fill="none" stroke="url(#heroRingGrad)" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
               </svg>
-              <div class="svg-avatar-monogram">MA</div>
+              <img src="arman.jpg" alt="Md Arman" class="svg-avatar-photo">
             </div>
             <div>
               <div class="name-signature" style="font-size:1.1rem;">Md Arman</div>
@@ -2484,7 +2537,7 @@ footer {
         <div class="bento-card stat-tile reveal">
           <div class="stat-icon">🚀</div>
           <div>
-            <div class="stat-num"><span class="count-up" data-target="4" data-suffix=" Builds">4 Builds</span></div>
+            <div class="stat-num"><span class="count-up" data-target="3" data-suffix=" Apps">3 Apps</span></div>
             <div class="stat-lbl">Deployed &amp; Open-Source</div>
           </div>
         </div>
@@ -2502,25 +2555,25 @@ footer {
     <div class="marquee-wrap" aria-label="Core technologies">
       <div class="marquee-track">
         <span class="marquee-pill">🐍 Python 3</span>
-        <span class="marquee-pill">⚡ JavaScript ES6+</span>
+        <span class="marquee-pill">🎨 HTML5 &amp; CSS3 UI</span>
         <span class="marquee-pill">🤖 Groq LPU (760+ T/s)</span>
         <span class="marquee-pill">🎙️ Whisper v3 Audio Lab</span>
         <span class="marquee-pill">🔀 Git Internals (SHA-1 &amp; zlib)</span>
         <span class="marquee-pill">🧪 Subprocess QA Suites</span>
-        <span class="marquee-pill">⚛️ React.js &amp; DOM/Canvas</span>
+        <span class="marquee-pill">📐 Bento &amp; Glassmorphism</span>
         <span class="marquee-pill">🐚 POSIX Bash &amp; Awk</span>
         <span class="marquee-pill">▲ Vercel Cloud</span>
-        <span class="marquee-pill">🎨 Glassmorphic Bento UI</span>
+        <span class="marquee-pill">🌌 Interactive Visuals</span>
         <span class="marquee-pill">🐍 Python 3</span>
-        <span class="marquee-pill">⚡ JavaScript ES6+</span>
+        <span class="marquee-pill">🎨 HTML5 &amp; CSS3 UI</span>
         <span class="marquee-pill">🤖 Groq LPU (760+ T/s)</span>
         <span class="marquee-pill">🎙️ Whisper v3 Audio Lab</span>
         <span class="marquee-pill">🔀 Git Internals (SHA-1 &amp; zlib)</span>
         <span class="marquee-pill">🧪 Subprocess QA Suites</span>
-        <span class="marquee-pill">⚛️ React.js &amp; DOM/Canvas</span>
+        <span class="marquee-pill">📐 Bento &amp; Glassmorphism</span>
         <span class="marquee-pill">🐚 POSIX Bash &amp; Awk</span>
         <span class="marquee-pill">▲ Vercel Cloud</span>
-        <span class="marquee-pill">🎨 Glassmorphic Bento UI</span>
+        <span class="marquee-pill">🌌 Interactive Visuals</span>
       </div>
     </div>
   </section>
@@ -2566,29 +2619,21 @@ footer {
 
       <div class="about-bento">
         <div class="bento-card profile-card reveal">
-          <div class="avatar-wrap">
-            <div class="svg-avatar" aria-hidden="true">
-              <svg viewBox="0 0 100 100">
-                <defs>
-                  <linearGradient id="aboutRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#8b5cf6"/>
-                    <stop offset="50%" stop-color="#06b6d4"/>
-                    <stop offset="100%" stop-color="#10b981"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#aboutRingGrad)" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
-              </svg>
-              <div class="svg-avatar-monogram">MA</div>
-            </div>
-            <div>
-              <div class="profile-name name-signature">Md Arman</div>
-              <div class="profile-handle">@gvtd6485-creator</div>
+          <div class="profile-portrait-wrap">
+            <img src="arman.jpg" alt="Md Arman portrait" class="profile-portrait-img">
+            <div class="profile-portrait-overlay">
+              <div>
+                <div class="profile-name name-signature">Md Arman</div>
+                <div class="profile-handle">@gvtd6485-creator</div>
+              </div>
+              <span class="badge badge-ok" style="font-size:0.65rem">NST Pune</span>
             </div>
           </div>
 
           <div class="facts-list">
             <div class="fact-row"><span class="fact-k">Degree</span><span class="fact-v">B.Tech CSE (AI/ML)</span></div>
             <div class="fact-row"><span class="fact-k">Campus</span><span class="fact-v">NST, Pune</span></div>
+            <div class="fact-row"><span class="fact-k">University</span><span class="fact-v">Ajeenkya DY Patil University</span></div>
             <div class="fact-row"><span class="fact-k">Year</span><span class="fact-v">1st Year (2026–2030)</span></div>
             <div class="fact-row"><span class="fact-k">Location</span><span class="fact-v">Pune, India</span></div>
             <div class="fact-row"><span class="fact-k">Email</span><span class="fact-v mono" style="font-size:.76rem">gvtd6485@gmail.com</span></div>
@@ -2600,7 +2645,7 @@ footer {
         <div class="bento-card about-story-card reveal">
           <!-- 4 concise, concrete sentences meeting S&AI rubric -->
           <p class="about-paragraph">
-            I am a first-year undergraduate student pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence (AI/ML)</strong> at <strong>Newton School of Technology, Pune Campus</strong> (Rishihood University, Class of 2030). My technical focus spans full-stack web development, interactive AI/LLM interfaces, command-line automation, and collaborative Git workflows—demonstrated by deploying <strong>PulseLPU</strong> on Vercel and implementing 10 verified pull requests in the <code>S-AI-Projects/tips</code> open-source repository. Through hands-on systems practice in Python and shell environments, I study how real version-control engines manage object graphs, refs, and automated verification harnesses. My professional objective is to secure a <strong>Software Development Engineer (SDE) internship</strong> where I can ship reliable applications, collaborate across shared codebases, and solve practical engineering problems.
+            I am a first-year undergraduate student pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence (AI/ML)</strong> at <strong>Newton School of Technology, Pune Campus</strong> (Ajeenkya DY Patil University, Class of 2030). My technical focus spans web development, interactive AI/LLM interfaces, command-line automation, and collaborative Git workflows—demonstrated by deploying <strong>PulseLPU</strong> on Vercel and implementing 10 verified pull requests in the <code>S-AI-Projects/tips</code> open-source repository. Through hands-on systems practice in Python and shell environments, I study how real version-control engines manage object graphs, refs, and automated verification harnesses. My professional objective is to secure a <strong>Software Development Engineer (SDE) internship</strong> where I can ship reliable applications, collaborate across shared codebases, and solve practical engineering problems.
           </p>
 
           <div class="approach-grid">
@@ -2689,25 +2734,24 @@ footer {
 
             <div class="skill-row">
               <div class="skill-row-top">
-                <span class="skill-name">JavaScript (ES6+)</span>
-                <span class="skill-tag">Frontend + Async</span>
+                <span class="skill-name">Bash &amp; POSIX Shell</span>
+                <span class="skill-tag">CLI &amp; Automation</span>
               </div>
-              <p class="skill-detail">SSE token streaming, side-by-side model racing, Whisper recording, and interactive DOM/UI logic.</p>
+              <p class="skill-detail">POSIX path quoting, UTF-8 handling, awk log pipelines, file permissions, and deterministic CLI scripting.</p>
               <div class="skill-proof-links">
-                <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/blob/main/app.js" target="_blank" rel="noopener noreferrer" class="proof-link">PulseLPU app.js ↗</a>
-                <a href="https://github.com/gvtd6485-creator/portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="proof-link">Portfolio JS ↗</a>
+                <a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer" class="proof-link">PR #104 Quoting ↗</a>
+                <a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer" class="proof-link">PR #105 Awk Stats ↗</a>
               </div>
             </div>
 
             <div class="skill-row">
               <div class="skill-row-top">
-                <span class="skill-name">Bash / Shell &amp; C / SQL Basics</span>
-                <span class="skill-tag">CLI &amp; Foundations</span>
+                <span class="skill-name">C (Basics) &amp; SQL (Foundational)</span>
+                <span class="skill-tag">CS Foundations</span>
               </div>
-              <p class="skill-detail">POSIX path quoting, UTF-8 handling, awk log pipelines, file permissions, and foundational CS syntax.</p>
+              <p class="skill-detail">Structured problem-solving, core syntax, data queries, and algorithmic fundamentals alongside coursework.</p>
               <div class="skill-proof-links">
-                <a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer" class="proof-link">PR #104 Quoting ↗</a>
-                <a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer" class="proof-link">PR #105 Awk Stats ↗</a>
+                <a href="https://github.com/gvtd6485-creator" target="_blank" rel="noopener noreferrer" class="proof-link">GitHub Profile ↗</a>
               </div>
             </div>
           </div>
@@ -2745,12 +2789,13 @@ footer {
 
             <div class="skill-row">
               <div class="skill-row-top">
-                <span class="skill-name">React.js &amp; Node.js (Foundational)</span>
-                <span class="skill-tag">Full Stack Path</span>
+                <span class="skill-name">Responsive Layout &amp; Prompt Workflows</span>
+                <span class="skill-tag">Product Design</span>
               </div>
-              <p class="skill-detail">Component state thinking, Web Canvas audio visualization, and serverless API endpoints on Vercel.</p>
+              <p class="skill-detail">Dark/light theming, clean information hierarchy, accessible typography, and AI-assisted product shipping.</p>
               <div class="skill-proof-links">
                 <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project" target="_blank" rel="noopener noreferrer" class="proof-link">LLM-SnAI-Project ↗</a>
+                <a href="https://portfolio-nu-taupe-7pjzzq1wqr.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">Live Portfolio ↗</a>
               </div>
             </div>
           </div>
@@ -2859,7 +2904,7 @@ footer {
           <h2 class="section-title">Featured Technical Projects</h2>
           <p class="section-subtitle">Detailed architectural breakdowns covering problem scope, solution design, stack, individual role, and repositories.</p>
         </div>
-        <span class="rubric-pill">Section 4 • 4 Full Builds + Source</span>
+        <span class="rubric-pill">Section 4 • 3 Full Projects + Source</span>
       </div>
 
       <div class="projects-stack">
@@ -2897,7 +2942,6 @@ footer {
 
           <div class="project-footer">
             <div class="tech-row">
-              <span class="tech-chip">JavaScript (ES6+)</span>
               <span class="tech-chip">HTML5 &amp; CSS3</span>
               <span class="tech-chip">Groq LPU API</span>
               <span class="tech-chip">Whisper v3</span>
@@ -2905,9 +2949,9 @@ footer {
               <span class="tech-chip">Vercel</span>
             </div>
             <div class="skill-proof-links">
-              <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/blob/main/app.js" target="_blank" rel="noopener noreferrer" class="proof-link">app.js ↗</a>
+              <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="proof-link">index.html ↗</a>
               <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/blob/main/style.css" target="_blank" rel="noopener noreferrer" class="proof-link">style.css ↗</a>
-              <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/tree/main/api" target="_blank" rel="noopener noreferrer" class="proof-link">api/ proxy ↗</a>
+              <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="proof-link">README.md ↗</a>
             </div>
           </div>
         </article>
@@ -3002,52 +3046,6 @@ footer {
             </div>
             <div class="skill-proof-links">
               <a href="https://github.com/ankushbisht01/minigit" target="_blank" rel="noopener noreferrer" class="proof-link">Source Repo (GitHub) ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: Interactive Obsidian Aurora Portfolio -->
-        <article class="bento-card project-card reveal">
-          <div class="project-header">
-            <div>
-              <div class="project-kicker">Project 04 • Interactive Web Design &amp; Audio Engine</div>
-              <h3 class="project-name">Obsidian Aurora Portfolio &amp; Web Audio Studio</h3>
-            </div>
-            <div class="project-actions">
-              <a href="https://portfolio-nu-taupe-7pjzzq1wqr.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 14px;font-size:.82rem">🌐 Live Site</a>
-              <a href="https://github.com/gvtd6485-creator/portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:8px 14px;font-size:.82rem">Source Code (GitHub) ↗</a>
-            </div>
-          </div>
-
-          <div class="project-grid">
-            <div class="project-block">
-              <h4>Design System</h4>
-              <p>Unified Obsidian Aurora Glass aesthetic with Dark/Light modes, 4 live-switchable accent palettes, custom magnetic cursor, and 3D spotlight bento cards.</p>
-            </div>
-            <div class="project-block">
-              <h4>Interactive Audio &amp; Canvas</h4>
-              <p>Zero-dependency Web Audio API polyphonic synthesizer (4 ambient focus tracks) paired with a live frequency spectrum visualizer and neural constellation Canvas.</p>
-            </div>
-            <div class="project-block">
-              <h4>Developer UX</h4>
-              <p>Built-in <code>⌘K</code> Command Palette, live Pune IST clock, interactive zsh mini-terminal, filterable PR explorer, and one-click verification command copy.</p>
-            </div>
-            <div class="project-block">
-              <h4>Open Source &amp; Deployment</h4>
-              <p>Single-file zero-build architecture hosted on Vercel with automatic GitHub CI deployments from <code>gvtd6485-creator/portfolio</code>.</p>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <div class="tech-row">
-              <span class="tech-chip">HTML5 Canvas</span>
-              <span class="tech-chip">Web Audio API</span>
-              <span class="tech-chip">CSS3 Glassmorphism</span>
-              <span class="tech-chip">Vanilla JS</span>
-              <span class="tech-chip">Vercel</span>
-            </div>
-            <div class="skill-proof-links">
-              <a href="https://github.com/gvtd6485-creator/portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="proof-link">index.html Source ↗</a>
             </div>
           </div>
         </article>
@@ -3318,7 +3316,7 @@ footer {
           <div class="edu-item">
             <div class="edu-period">2026 – 2030 (Expected) • Currently 1st Year</div>
             <h3>B.Tech — Computer Science &amp; Artificial Intelligence</h3>
-            <div class="edu-school">Newton School of Technology (Pune Campus) • Rishihood University</div>
+            <div class="edu-school">Newton School of Technology (Pune Campus) • Ajeenkya DY Patil University</div>
             <div class="edu-meta">Core Practice: Software Engineering &amp; AI (S&amp;AI), Python Problem Solving, Shell/CLI Workflows, Version Control Internals, Web Development.</div>
           </div>
 
@@ -3327,6 +3325,9 @@ footer {
             <h3>Class X — CBSE Board</h3>
             <div class="edu-school">Grizzly Vidyalaya, Telaiya Dam, Jharkhand</div>
             <div class="edu-meta">Score: <strong>93% (Best Five Subjects)</strong></div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <a href="https://www.linkedin.com/in/mdarman64/overlay/Education/1285460749/treasury/?profileId=ACoAAGCTb_EBjUZUZjug0hlMtHnpx-XDKsdmdII" target="_blank" rel="noopener noreferrer" class="proof-link">View Class X Report Card (LinkedIn) ↗</a>
+            </div>
           </div>
         </div>
 
@@ -3360,10 +3361,10 @@ footer {
 
             <div class="achieve-item">
               <div class="achieve-top">
-                <h4>National Cadet Corps (NCC) — ‘A’ Certificate (Grade ‘B’)</h4>
+                <h4>National Cadet Corps (NCC) — ‘A’ Certificate</h4>
                 <span class="achieve-date">Mar 2023</span>
               </div>
-              <p>Awarded NCC ‘A’ Certificate (Grade ‘B’) completing structured cadet drill training, discipline, and team leadership alongside 93% CBSE academics.</p>
+              <p>Awarded NCC ‘A’ Certificate completing structured cadet drill training, discipline, and team leadership alongside 93% CBSE academics.</p>
               <div>
                 <a href="https://www.linkedin.com/in/mdarman64/" target="_blank" rel="noopener noreferrer" class="proof-link">LinkedIn Profile &amp; Credentials ↗</a>
               </div>
@@ -3472,12 +3473,13 @@ footer {
     <svg id="pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
   </button>
   <div class="music-meta">
-    <span class="music-title" id="musicTrackName">Midnight Lo-Fi</span>
+    <span class="music-title" id="musicTrackName">Starlight Lo-Fi</span>
     <span class="music-sub" id="musicStatusText">Paused • Click ▶</span>
   </div>
-  <canvas class="music-viz-canvas" id="musicVizCanvas" width="46" height="18" aria-hidden="true"></canvas>
+  <canvas class="music-viz-canvas" id="musicVizCanvas" width="62" height="22" aria-hidden="true"></canvas>
   <button class="music-next-btn" id="musicNextBtn" type="button" aria-label="Next ambient track" title="Switch Track">⏭</button>
-  <input class="music-vol" id="musicVol" type="range" min="0" max="100" value="45" aria-label="Music volume" title="Volume">
+  <input class="music-vol" id="musicVol" type="range" min="0" max="100" value="48" aria-label="Music volume" title="Volume">
+  <button class="music-close-btn" id="musicCloseBtn" type="button" aria-label="Hide music widget" title="Minimize player">×</button>
 </div>
 
 <button class="back-top-btn" id="backTopBtn" type="button" aria-label="Back to top" title="Back to top">↑</button>
@@ -3511,39 +3513,18 @@ document.documentElement.classList.add('js-ready');
   window.addEventListener('load', () => setTimeout(hidePreloader, 520));
   setTimeout(hidePreloader, 1100);
 
-  // 1. Theme & Accent Palette Switcher
+  // 1. Unified Theme Toggle (Cosmic Obsidian Dark / Crisp Light)
   const html = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('arman-portfolio-theme') || 'dark';
   html.setAttribute('data-theme', savedTheme);
-
-  const ACCENTS = [
-    { id: 'aurora', label: 'Aurora', dot: '139, 92, 246', line: '6, 182, 212', sparks: ['#8b5cf6', '#06b6d4', '#10b981', '#a78bfa'] },
-    { id: 'cyan', label: 'Cyber', dot: '6, 182, 212', line: '59, 130, 246', sparks: ['#06b6d4', '#38bdf8', '#3b82f6', '#10b981'] },
-    { id: 'emerald', label: 'Emerald', dot: '16, 185, 129', line: '6, 182, 212', sparks: ['#10b981', '#34d399', '#06b6d4', '#6ee7b7'] },
-    { id: 'amber', label: 'Solar', dot: '245, 158, 11', line: '251, 113, 133', sparks: ['#f59e0b', '#fb7185', '#fbbf24', '#10b981'] }
-  ];
-  let accentIdx = Math.max(0, ACCENTS.findIndex((a) => a.id === localStorage.getItem('arman-portfolio-accent')));
-  const accentBtn = document.getElementById('accentCycleBtn');
-  const accentLabel = document.getElementById('accentLabel');
-
-  function applyAccent(idx, announce) {
-    accentIdx = idx % ACCENTS.length;
-    const preset = ACCENTS[accentIdx];
-    if (preset.id === 'aurora') html.removeAttribute('data-accent');
-    else html.setAttribute('data-accent', preset.id);
-    if (accentLabel) accentLabel.textContent = preset.label;
-    localStorage.setItem('arman-portfolio-accent', preset.id);
-    if (announce && window.showToast) window.showToast('Theme Accent: ' + preset.label);
-  }
-  applyAccent(accentIdx, false);
-  if (accentBtn) accentBtn.addEventListener('click', () => applyAccent(accentIdx + 1, true));
+  html.removeAttribute('data-accent');
 
   function toggleTheme() {
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
     localStorage.setItem('arman-portfolio-theme', next);
-    if (window.showToast) window.showToast('Mode: ' + (next === 'dark' ? 'Obsidian Dark' : 'Crisp Light'));
+    if (window.showToast) window.showToast('Mode: ' + (next === 'dark' ? 'Cosmic Obsidian' : 'Crisp Light'));
   }
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
@@ -3592,7 +3573,7 @@ document.documentElement.classList.add('js-ready');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion) {
     document.addEventListener('click', (e) => {
-      const colors = ACCENTS[accentIdx].sparks;
+      const colors = ['#8b5cf6', '#06b6d4', '#10b981', '#a78bfa'];
       for (let i = 0; i < 6; i++) {
         const spark = document.createElement('span');
         spark.className = 'click-spark';
@@ -3817,12 +3798,13 @@ document.documentElement.classList.add('js-ready');
     searchInput.addEventListener('input', filterPRs);
   }
 
-  // 9. Neural Particle Constellation Canvas
+  // 9. Twinkling Constellation Canvas + Subtle Aurora Scroll Depth
+  const auroraEl = document.querySelector('.aurora');
   const canvas = document.getElementById('particleCanvas');
   if (canvas && !reducedMotion) {
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, particles = [];
-    const count = window.innerWidth < 720 ? 28 : 52;
+    let w = 0, h = 0, particles = [], tick = 0;
+    const count = window.innerWidth < 720 ? 30 : 58;
 
     function resizeCanvas() {
       w = canvas.width = window.innerWidth;
@@ -3835,18 +3817,19 @@ document.documentElement.classList.add('js-ready');
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        r: 1.2 + Math.random() * 1.6
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
+        r: 1.0 + Math.random() * 1.7,
+        phase: Math.random() * Math.PI * 2
       });
     }
 
     (function drawParticles() {
+      tick += 0.025;
       ctx.clearRect(0, 0, w, h);
       const isLight = html.getAttribute('data-theme') === 'light';
-      const preset = ACCENTS[accentIdx];
-      const dotColor = `rgba(${preset.dot}, ${isLight ? '0.34' : '0.52'})`;
-      const lineRGB = preset.line;
+      const dotRGB = isLight ? '109, 40, 217' : '139, 92, 246';
+      const lineRGB = isLight ? '8, 145, 178' : '6, 182, 212';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -3855,28 +3838,28 @@ document.documentElement.classList.add('js-ready');
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
 
-        // Subtle pointer attraction
         const dxM = mouseX - p.x;
         const dyM = mouseY - p.y;
         const distM = Math.hypot(dxM, dyM);
-        if (distM > 0 && distM < 150) {
-          p.x += (dxM / distM) * 0.25;
-          p.y += (dyM / distM) * 0.25;
+        if (distM > 0 && distM < 155) {
+          p.x += (dxM / distM) * 0.24;
+          p.y += (dyM / distM) * 0.24;
         }
 
+        const twinkle = 0.32 + 0.28 * Math.sin(tick + p.phase);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = dotColor;
+        ctx.fillStyle = `rgba(${dotRGB}, ${twinkle.toFixed(3)})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 130) {
+          if (d < 135) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${lineRGB}, ${((1 - d / 130) * 0.16).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${lineRGB}, ${((1 - d / 135) * 0.17).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -3886,43 +3869,34 @@ document.documentElement.classList.add('js-ready');
     })();
   }
 
-  // 10. Built-In Web Audio API Ambient Music Engine
+  // 10. Studio Web Audio Ambient Engine (Delay Bus + Texture + 4 Atmospheric Tracks)
   const TRACKS = [
     {
-      name: 'Midnight Lo-Fi',
+      name: 'Starlight Lo-Fi',
       bpm: 72,
       chords: [
-        [174.61, 220.00, 261.63, 329.63], // Fmaj7
-        [164.81, 196.00, 246.94, 293.66], // Em7
-        [146.83, 174.61, 220.00, 329.63], // Dm9
-        [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+        [164.81, 196.00, 246.94, 293.66, 369.99], // Em9
+        [146.83, 174.61, 220.00, 261.63, 329.63], // Dm9
+        [130.81, 164.81, 196.00, 246.94, 293.66]  // Cmaj9
       ],
-      wave: 'triangle'
+      wave: 'triangle',
+      ambience: 0.014
     },
     {
-      name: 'Cyber Focus',
-      bpm: 84,
-      chords: [
-        [110.00, 164.81, 220.00, 261.63], // Am
-        [174.61, 220.00, 261.63, 349.23], // F
-        [130.81, 196.00, 261.63, 329.63], // C
-        [196.00, 246.94, 293.66, 392.00]  // G
-      ],
-      wave: 'sine'
-    },
-    {
-      name: 'Deep Flow',
-      bpm: 64,
+      name: 'Midnight Study',
+      bpm: 62,
       chords: [
         [146.83, 220.00, 261.63, 329.63], // Dm9
         [196.00, 246.94, 293.66, 349.23], // G7
         [164.81, 196.00, 246.94, 329.63], // Em7
         [110.00, 164.81, 220.00, 293.66]  // Am11
       ],
-      wave: 'sine'
+      wave: 'sine',
+      ambience: 0.006
     },
     {
-      name: 'Nebula Drift',
+      name: 'Cosmic Drift',
       bpm: 76,
       chords: [
         [196.00, 246.94, 293.66, 369.99], // Gmaj7
@@ -3930,18 +3904,32 @@ document.documentElement.classList.add('js-ready');
         [130.81, 164.81, 196.00, 293.66], // Cmaj9
         [146.83, 185.00, 220.00, 293.66]  // D6
       ],
-      wave: 'triangle'
+      wave: 'triangle',
+      ambience: 0.008
+    },
+    {
+      name: 'Zen Rain & Chimes',
+      bpm: 66,
+      chords: [
+        [130.81, 196.00, 220.00, 293.66], // C6/9
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [110.00, 164.81, 196.00, 293.66], // Am9
+        [196.00, 246.94, 293.66, 329.63]  // G6
+      ],
+      wave: 'sine',
+      ambience: 0.024
     }
   ];
 
-  let audioCtx = null, masterGain = null, analyser = null, freqBins = null, musicTimer = null;
-  let isPlaying = false, trackIdx = 0, stepIdx = 0;
+  let audioCtx = null, masterGain = null, echoIn = null, noiseGain = null, analyser = null, freqBins = null, musicTimer = null;
+  let isPlaying = false, trackIdx = 0, stepIdx = 0, widgetDismissed = false;
 
   const musicWidget = document.getElementById('musicWidget');
   const navMusicBtn = document.getElementById('navMusicBtn');
   const navMusicLabel = document.getElementById('navMusicLabel');
   const widgetPlayBtn = document.getElementById('widgetPlayBtn');
   const musicNextBtn = document.getElementById('musicNextBtn');
+  const musicCloseBtn = document.getElementById('musicCloseBtn');
   const musicVol = document.getElementById('musicVol');
   const musicTrackName = document.getElementById('musicTrackName');
   const musicStatusText = document.getElementById('musicStatusText');
@@ -3957,10 +3945,52 @@ document.documentElement.classList.add('js-ready');
       audioCtx = new AC();
       masterGain = audioCtx.createGain();
       analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 32;
+      analyser.fftSize = 64;
       freqBins = new Uint8Array(analyser.frequencyBinCount);
-      const vol = musicVol ? Number(musicVol.value) / 100 : 0.45;
-      masterGain.gain.setValueAtTime(vol * 0.28, audioCtx.currentTime);
+
+      // Stereo-feel ambient echo / reverb bus
+      const delay = audioCtx.createDelay(1.0);
+      const feedback = audioCtx.createGain();
+      const damp = audioCtx.createBiquadFilter();
+      delay.delayTime.setValueAtTime(0.36, audioCtx.currentTime);
+      feedback.gain.setValueAtTime(0.32, audioCtx.currentTime);
+      damp.type = 'lowpass';
+      damp.frequency.setValueAtTime(1750, audioCtx.currentTime);
+      echoIn = audioCtx.createGain();
+      echoIn.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      echoIn.connect(delay);
+      delay.connect(damp);
+      damp.connect(feedback);
+      feedback.connect(delay);
+      damp.connect(masterGain);
+
+      // Soft ambient rain/vinyl pink-noise bed
+      const bufLen = audioCtx.sampleRate * 2;
+      const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufLen; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        data[i] = (b0 + b1 + b2 + white * 0.02) * 0.18;
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      noiseSrc.loop = true;
+      const noiseFilter = audioCtx.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+      noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      noiseSrc.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noiseSrc.start();
+
+      const vol = musicVol ? Number(musicVol.value) / 100 : 0.48;
+      masterGain.gain.setValueAtTime(vol * 0.3, audioCtx.currentTime);
       masterGain.connect(analyser);
       analyser.connect(audioCtx.destination);
     }
@@ -3974,57 +4004,64 @@ document.documentElement.classList.add('js-ready');
     const chord = track.chords[stepIdx % track.chords.length];
     const now = audioCtx.currentTime;
     const beatSec = 60 / track.bpm;
-    const dur = beatSec * 3.8;
+    const dur = beatSec * 3.85;
+
+    if (noiseGain) {
+      noiseGain.gain.setTargetAtTime(track.ambience, now, 0.4);
+    }
 
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(520, now);
-    filter.frequency.linearRampToValueAtTime(1180, now + dur * 0.45);
-    filter.frequency.linearRampToValueAtTime(640, now + dur);
+    filter.frequency.setValueAtTime(480, now);
+    filter.frequency.linearRampToValueAtTime(1320, now + dur * 0.42);
+    filter.frequency.linearRampToValueAtTime(620, now + dur);
     filter.connect(masterGain);
+    if (echoIn) filter.connect(echoIn);
 
-    // Warm sub-bass root note
+    // Deep warm sub-bass root note
     const bassOsc = audioCtx.createOscillator();
     const bassGain = audioCtx.createGain();
     bassOsc.type = 'sine';
     bassOsc.frequency.setValueAtTime(chord[0] * 0.5, now);
     bassGain.gain.setValueAtTime(0.0001, now);
-    bassGain.gain.linearRampToValueAtTime(0.11, now + 0.25);
+    bassGain.gain.linearRampToValueAtTime(0.12, now + 0.28);
     bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     bassOsc.connect(bassGain);
     bassGain.connect(filter);
     bassOsc.start(now);
-    bassOsc.stop(now + dur + 0.06);
+    bassOsc.stop(now + dur + 0.08);
 
+    // Rolled chord voicings
     chord.forEach((freq, i) => {
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       osc.type = track.wave;
-      osc.frequency.setValueAtTime(freq, now + i * 0.04);
-      g.gain.setValueAtTime(0.0001, now + i * 0.04);
-      g.gain.linearRampToValueAtTime(0.15 / chord.length, now + i * 0.04 + 0.2);
+      const t = now + i * 0.055;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.15 / chord.length, t + 0.22);
       g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(g);
       g.connect(filter);
-      osc.start(now + i * 0.04);
-      osc.stop(now + dur + 0.06);
+      osc.start(t);
+      osc.stop(now + dur + 0.08);
     });
 
-    // Soft high ambient bell melody notes
-    [1, 2.25].forEach((offsetBeats, mIdx) => {
+    // Shimmering pentatonic chime arpeggio sent through delay bus
+    [0.75, 1.5, 2.5].forEach((offsetBeats, mIdx) => {
       const melodyOsc = audioCtx.createOscillator();
       const melodyGain = audioCtx.createGain();
-      const topNote = chord[(stepIdx + mIdx + 1) % chord.length] * 2;
+      const topNote = chord[(stepIdx + mIdx * 2) % chord.length] * 2;
       const tStart = now + beatSec * offsetBeats;
       melodyOsc.type = 'sine';
       melodyOsc.frequency.setValueAtTime(topNote, tStart);
       melodyGain.gain.setValueAtTime(0.0001, tStart);
-      melodyGain.gain.linearRampToValueAtTime(0.042, tStart + 0.06);
-      melodyGain.gain.exponentialRampToValueAtTime(0.0001, tStart + 1.6);
+      melodyGain.gain.linearRampToValueAtTime(0.036, tStart + 0.05);
+      melodyGain.gain.exponentialRampToValueAtTime(0.0001, tStart + 1.45);
       melodyOsc.connect(melodyGain);
       melodyGain.connect(filter);
       melodyOsc.start(tStart);
-      melodyOsc.stop(tStart + 1.7);
+      melodyOsc.stop(tStart + 1.55);
     });
 
     stepIdx++;
@@ -4035,15 +4072,23 @@ document.documentElement.classList.add('js-ready');
     (function drawViz() {
       const vw = vizCanvas.width, vh = vizCanvas.height;
       vCtx.clearRect(0, 0, vw, vh);
-      const bars = 8;
-      const bw = 3.5, gap = 2.5;
+      const bars = 12;
+      const bw = 3, gap = 2.2;
       if (isPlaying && analyser && freqBins) {
         analyser.getByteFrequencyData(freqBins);
       }
-      const color = isPlaying ? '#10b981' : 'rgba(161, 168, 184, 0.45)';
-      vCtx.fillStyle = color;
+      const grad = vCtx.createLinearGradient(0, vh, 0, 0);
+      if (isPlaying) {
+        grad.addColorStop(0, '#8b5cf6');
+        grad.addColorStop(0.55, '#06b6d4');
+        grad.addColorStop(1, '#10b981');
+      } else {
+        grad.addColorStop(0, 'rgba(161, 168, 184, 0.35)');
+        grad.addColorStop(1, 'rgba(161, 168, 184, 0.5)');
+      }
+      vCtx.fillStyle = grad;
       for (let i = 0; i < bars; i++) {
-        const val = (isPlaying && freqBins) ? (freqBins[i % freqBins.length] / 255) : 0.14;
+        const val = (isPlaying && freqBins) ? (freqBins[i % freqBins.length] / 255) : 0.16;
         const bh = Math.max(3, Math.round(val * (vh - 2)));
         const x = i * (bw + gap);
         vCtx.fillRect(x, vh - bh, bw, bh);
@@ -4055,11 +4100,11 @@ document.documentElement.classList.add('js-ready');
   function updateMusicUI() {
     const track = TRACKS[trackIdx];
     if (musicTrackName) musicTrackName.textContent = track.name;
-    if (musicStatusText) musicStatusText.textContent = isPlaying ? 'Playing • Ambient Synth' : 'Paused • Click ▶';
+    if (musicStatusText) musicStatusText.textContent = isPlaying ? 'Playing • Studio Synth' : 'Paused • Click ▶';
     if (navMusicLabel) navMusicLabel.textContent = isPlaying ? 'Playing' : 'Music';
     if (musicWidget) {
       musicWidget.classList.toggle('playing', isPlaying);
-      musicWidget.classList.toggle('visible', isPlaying || window.scrollY > 140);
+      musicWidget.classList.toggle('visible', !widgetDismissed && (isPlaying || window.scrollY > 140));
     }
     if (navMusicBtn) navMusicBtn.classList.toggle('playing', isPlaying);
     if (playIcon) playIcon.style.display = isPlaying ? 'none' : 'block';
@@ -4067,29 +4112,40 @@ document.documentElement.classList.add('js-ready');
   }
   window.addEventListener('scroll', () => {
     if (musicWidget) {
-      musicWidget.classList.toggle('visible', isPlaying || window.scrollY > 140);
+      musicWidget.classList.toggle('visible', !widgetDismissed && (isPlaying || window.scrollY > 140));
     }
     if (backTopBtn) {
       backTopBtn.classList.toggle('visible', window.scrollY > 420);
     }
+    if (auroraEl && !reducedMotion) {
+      auroraEl.style.transform = `translate3d(0, ${(window.scrollY * -0.045).toFixed(1)}px, 0)`;
+    }
   }, { passive: true });
   if (backTopBtn) backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  if (musicCloseBtn) {
+    musicCloseBtn.addEventListener('click', () => {
+      widgetDismissed = true;
+      updateMusicUI();
+    });
+  }
 
   function toggleMusic() {
     if (!ensureAudio()) return;
     isPlaying = !isPlaying;
+    if (isPlaying) widgetDismissed = false;
     if (musicTimer) {
       clearInterval(musicTimer);
       musicTimer = null;
     }
-    const targetVol = musicVol ? (Number(musicVol.value) / 100) * 0.28 : 0.12;
+    const targetVol = musicVol ? (Number(musicVol.value) / 100) * 0.3 : 0.14;
     if (isPlaying) {
-      masterGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.08);
+      masterGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.1);
       playChordStep();
       const intervalMs = (60 / TRACKS[trackIdx].bpm) * 4000;
       musicTimer = setInterval(playChordStep, intervalMs);
     } else {
-      masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+      masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.1);
+      if (noiseGain) noiseGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.1);
     }
     updateMusicUI();
   }
@@ -4128,7 +4184,6 @@ document.documentElement.classList.add('js-ready');
   const COMMANDS = [
     { label: '🎵 Toggle Ambient Music (Play / Pause)', hint: 'Shortcut: M', run: () => toggleMusic() },
     { label: '⏭️ Switch Music Track (4 Tracks)', hint: 'Next Track', run: () => nextTrack() },
-    { label: '🎨 Cycle Accent Theme (Aurora / Cyber / Emerald / Solar)', hint: 'Shortcut: A', run: () => applyAccent(accentIdx + 1, true) },
     { label: '🌗 Toggle Dark / Light Theme', hint: 'Shortcut: T', run: () => toggleTheme() },
     { label: '📋 Copy Email (gvtd6485@gmail.com)', hint: 'Clipboard', run: () => window.copyText('gvtd6485@gmail.com') },
     { label: '🎯 Go to Focus Areas', hint: '#focus', run: () => location.hash = '#focus' },
@@ -4197,7 +4252,6 @@ document.documentElement.classList.add('js-ready');
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key.toLowerCase() === 'm') toggleMusic();
     if (e.key.toLowerCase() === 't') toggleTheme();
-    if (e.key.toLowerCase() === 'a') applyAccent(accentIdx + 1, true);
   });
 })();
 
@@ -4205,15 +4259,14 @@ document.documentElement.classList.add('js-ready');
 const TERM_RESPONSES = {
   whoami: [
     ['prompt', 'whoami'],
-    ['ok', 'Md Arman — B.Tech CSE (AI/ML), 1st Year @ Newton School of Technology, Pune'],
-    ['text', 'Interests: Full-Stack Web, LLM Interfaces, Python & Git Internals']
+    ['ok', 'Md Arman — B.Tech CSE (AI/ML), 1st Year @ NST Pune (Ajeenkya DY Patil University)'],
+    ['text', 'Interests: Web Development, AI/LLM Interfaces, Python & Git Internals']
   ],
   projects: [
     ['prompt', 'ls -la ~/projects'],
     ['accent', '1. PulseLPU   -> github.com/gvtd6485-creator/LLM-SnAI-Project'],
     ['accent', '2. S&AI PRs   -> github.com/gvtd6485-creator/tips (10 PRs #100-#109)'],
-    ['accent', '3. MiniGit    -> github.com/ankushbisht01/minigit (Python SHA-1/zlib)'],
-    ['accent', '4. Portfolio  -> github.com/gvtd6485-creator/portfolio']
+    ['accent', '3. MiniGit    -> github.com/ankushbisht01/minigit (Python SHA-1/zlib)']
   ],
   prs: [
     ['prompt', 'gh search prs --author gvtd6485-creator'],
@@ -4223,8 +4276,8 @@ const TERM_RESPONSES = {
   ],
   skills: [
     ['prompt', 'cat skills.json'],
-    ['text', 'Languages : Python, JavaScript, HTML5, CSS3, Bash, C (Basics), SQL'],
-    ['text', 'Web & AI  : React.js, DOM/Canvas, REST/SSE, Groq LPU, Whisper, Vercel'],
+    ['text', 'Languages : Python, HTML5, CSS3, Bash, C (Basics), SQL'],
+    ['text', 'Web & AI  : Bento UI, REST/SSE, Groq LPU, Whisper, Vercel'],
     ['ok',   'Systems   : Git Internals, Interactive Rebase, Subprocess Test Harnesses']
   ],
   contact: [
