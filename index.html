@@ -2011,10 +2011,10 @@ footer {
 
 .hero-portrait-frame {
   position: relative;
-  width: 72px;
-  height: 114px;
+  width: 68px;
+  height: 118px;
   border-radius: 14px;
-  padding: 2px;
+  padding: 2.5px;
   background: var(--grad);
   flex-shrink: 0;
   box-shadow: 0 8px 24px rgba(139, 92, 246, 0.28);
@@ -2024,11 +2024,11 @@ footer {
 .svg-avatar-photo {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
-  object-fit: cover;
-  object-position: 50% 12%;
+  border-radius: 11.5px;
+  object-fit: contain;
+  object-position: center;
   display: block;
-  background: var(--bg-elevated);
+  background: #0a0c14;
   transition: transform 0.35s ease;
 }
 
@@ -2039,12 +2039,15 @@ footer {
 .profile-portrait-wrap {
   position: relative;
   width: 100%;
-  height: 390px;
+  height: 360px;
+  padding: 12px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-accent);
   background: var(--bg-elevated);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  display: grid;
+  place-items: center;
 }
 
 .profile-portrait-wrap::before {
@@ -2052,47 +2055,44 @@ footer {
   position: absolute;
   inset: 0;
   background: url('arman.jpg') center/cover no-repeat;
-  filter: blur(22px) saturate(1.15) brightness(0.45);
-  transform: scale(1.14);
+  filter: blur(26px) saturate(1.15) brightness(0.38);
+  transform: scale(1.18);
   z-index: 0;
 }
 
 .profile-portrait-img {
   position: relative;
   z-index: 1;
-  width: 100%;
+  width: auto;
   height: 100%;
+  max-width: 100%;
   object-fit: contain;
-  object-position: center top;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   display: block;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .profile-card:hover .profile-portrait-img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
-.profile-portrait-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: 2;
-  padding: 22px 14px 10px;
-  background: linear-gradient(to top, rgba(7, 8, 13, 0.92) 0%, rgba(7, 8, 13, 0.55) 55%, transparent 100%);
+.profile-caption-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.profile-portrait-overlay .profile-name {
-  color: #f8fafc;
-  font-size: 1.15rem;
+.profile-caption-bar .profile-name {
+  color: var(--text);
+  font-size: 1.18rem;
   line-height: 1.15;
 }
 
-.profile-portrait-overlay .profile-handle {
-  color: #38bdf8;
-  font-size: 0.72rem;
+.profile-caption-bar .profile-handle {
+  color: var(--accent-2);
+  font-size: 0.74rem;
 }
 
 .svg-avatar-monogram {
@@ -2790,13 +2790,13 @@ footer {
         <div class="bento-card profile-card reveal">
           <div class="profile-portrait-wrap">
             <img src="arman.jpg" alt="Md Arman portrait" class="profile-portrait-img">
-            <div class="profile-portrait-overlay">
-              <div>
-                <div class="profile-name name-signature">Md Arman</div>
-                <div class="profile-handle">@gvtd6485-creator</div>
-              </div>
-              <span class="badge badge-ok" style="font-size:0.65rem">NST Pune</span>
+          </div>
+          <div class="profile-caption-bar">
+            <div>
+              <div class="profile-name name-signature">Md Arman</div>
+              <div class="profile-handle">@gvtd6485-creator</div>
             </div>
+            <span class="badge badge-ok" style="font-size:0.68rem">NST Pune</span>
           </div>
 
           <div class="facts-list">
