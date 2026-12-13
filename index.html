@@ -65,6 +65,34 @@
   --shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
 }
 
+/* Aurora Light Accent Presets */
+[data-accent="cyan"] {
+  --accent: #06b6d4;
+  --accent-2: #38bdf8;
+  --accent-3: #10b981;
+  --border-accent: rgba(6, 182, 212, 0.52);
+  --grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --grad-soft: linear-gradient(135deg, rgba(6, 182, 212, 0.14) 0%, rgba(59, 130, 246, 0.08) 100%);
+}
+
+[data-accent="emerald"] {
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --accent-3: #34d399;
+  --border-accent: rgba(16, 185, 129, 0.52);
+  --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --grad-soft: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(6, 182, 212, 0.08) 100%);
+}
+
+[data-accent="amber"] {
+  --accent: #f59e0b;
+  --accent-2: #fb7185;
+  --accent-3: #10b981;
+  --border-accent: rgba(245, 158, 11, 0.52);
+  --grad: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
+  --grad-soft: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(251, 113, 133, 0.08) 100%);
+}
+
 /* Tactile Micro-Grain Overlay for Liquid Glass Depth */
 .noise-overlay {
   position: fixed;
@@ -135,40 +163,85 @@ button { font-family: inherit; color: inherit; }
   overflow: hidden;
 }
 
+.aurora::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1300px, 120vw);
+  height: 460px;
+  background: radial-gradient(ellipse at 50% 25%, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.18) 45%, rgba(16, 185, 129, 0.1) 68%, transparent 82%);
+  filter: blur(55px);
+  opacity: 0.92;
+  animation: auroraSway 14s ease-in-out infinite alternate;
+}
+
+@keyframes auroraSway {
+  0% { transform: translateX(-52%) scale(0.98) rotate(-1.5deg); }
+  100% { transform: translateX(-48%) scale(1.06) rotate(1.5deg); }
+}
+
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.45;
+  filter: blur(85px);
+  opacity: 0.72;
   will-change: transform;
 }
 
 .aurora-1 {
-  width: 620px;
-  height: 620px;
-  top: -220px;
-  left: 12%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.24), transparent 70%);
+  width: 680px;
+  height: 680px;
+  top: -210px;
+  left: 8%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.36), transparent 70%);
   animation: drift1 16s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
-  width: 540px;
-  height: 540px;
-  top: 25%;
-  right: -120px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 70%);
+  width: 580px;
+  height: 580px;
+  top: 22%;
+  right: -110px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
   animation: drift2 20s ease-in-out infinite alternate;
 }
 
 .aurora-3 {
-  width: 480px;
-  height: 480px;
-  bottom: -150px;
-  left: 35%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 70%);
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  left: 32%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.20), transparent 70%);
   animation: drift1 22s ease-in-out infinite alternate-reverse;
 }
+
+[data-theme="light"] .aurora::before {
+  opacity: 0.55;
+}
+
+[data-theme="light"] .aurora-blob {
+  opacity: 0.42;
+}
+
+[data-accent="cyan"] .aurora::before {
+  background: radial-gradient(ellipse at 50% 25%, rgba(6, 182, 212, 0.34), rgba(59, 130, 246, 0.22) 48%, rgba(16, 185, 129, 0.12) 72%, transparent 85%);
+}
+[data-accent="cyan"] .aurora-1 { background: radial-gradient(circle, rgba(6, 182, 212, 0.38), transparent 70%); }
+[data-accent="cyan"] .aurora-2 { background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 70%); }
+
+[data-accent="emerald"] .aurora::before {
+  background: radial-gradient(ellipse at 50% 25%, rgba(16, 185, 129, 0.32), rgba(6, 182, 212, 0.2) 50%, transparent 82%);
+}
+[data-accent="emerald"] .aurora-1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.36), transparent 70%); }
+[data-accent="emerald"] .aurora-2 { background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%); }
+
+[data-accent="amber"] .aurora::before {
+  background: radial-gradient(ellipse at 50% 25%, rgba(245, 158, 11, 0.28), rgba(251, 113, 133, 0.2) 50%, transparent 82%);
+}
+[data-accent="amber"] .aurora-1 { background: radial-gradient(circle, rgba(245, 158, 11, 0.32), transparent 70%); }
+[data-accent="amber"] .aurora-2 { background: radial-gradient(circle, rgba(251, 113, 133, 0.26), transparent 70%); }
 
 @keyframes drift1 {
   0% { transform: translate(0, 0) scale(1); }
@@ -1101,25 +1174,25 @@ button { font-family: inherit; color: inherit; }
    04. S&AI OPEN-SOURCE CONTRIBUTIONS (10 PRS)
    ========================================================================== */
 .repo-hero {
-  padding: 24px 28px;
+  padding: 16px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 14px;
   background: var(--grad-soft);
 }
 
 .repo-hero h3 {
-  font-size: 1.35rem;
+  font-size: 1.18rem;
   font-weight: 700;
 }
 
 .repo-hero p {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--text-2);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .pr-toolbar {
@@ -1127,8 +1200,34 @@ button { font-family: inherit; color: inherit; }
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pr-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-expand-all-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pr-expand-all-btn:hover {
+  color: var(--text);
+  border-color: var(--border-accent);
 }
 
 .filter-group {
@@ -1179,14 +1278,14 @@ button { font-family: inherit; color: inherit; }
 .pr-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 .pr-card {
-  padding: 22px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .pr-top {
@@ -1219,9 +1318,9 @@ button { font-family: inherit; color: inherit; }
 [data-theme="light"] .badge-ok { color: #047857; }
 
 .pr-title {
-  font-size: 1.02rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.32;
 }
 
 .pr-title a:hover {
@@ -1230,18 +1329,31 @@ button { font-family: inherit; color: inherit; }
 
 .pr-cmd {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: #38bdf8;
   background: var(--bg-code);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 7px 11px;
-  border-radius: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.pr-details {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.pr-card.expanded .pr-details {
+  display: flex;
 }
 
 .pr-detail-block {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   color: var(--text-2);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .pr-detail-block strong {
@@ -1251,13 +1363,19 @@ button { font-family: inherit; color: inherit; }
 
 .pr-footer {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.pr-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .copy-cmd-btn {
@@ -1697,6 +1815,36 @@ footer {
   animation: textShimmer 7s linear infinite;
 }
 
+.accent-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accent-cycle-btn:hover {
+  color: var(--text);
+  border-color: var(--border-accent);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.accent-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 8px var(--accent);
+}
+
 .music-viz-canvas {
   width: 62px;
   height: 22px;
@@ -1861,25 +2009,37 @@ footer {
   animation: spinSlow 18s linear infinite;
 }
 
+.hero-portrait-frame {
+  position: relative;
+  width: 72px;
+  height: 94px;
+  border-radius: 14px;
+  padding: 2px;
+  background: var(--grad);
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.28);
+  overflow: hidden;
+}
+
 .svg-avatar-photo {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
   object-fit: cover;
-  object-position: 50% 18%;
-  border: 1.5px solid var(--border-accent);
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.32);
+  object-position: 50% 8%;
+  display: block;
+  background: var(--bg-elevated);
   transition: transform 0.35s ease;
 }
 
 .hero-identity-tile:hover .svg-avatar-photo {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .profile-portrait-wrap {
   position: relative;
   width: 100%;
-  height: 235px;
+  height: 365px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-accent);
@@ -1891,7 +2051,7 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 16%;
+  object-position: 50% 6%;
   display: block;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2296,7 +2456,8 @@ footer {
 }
 
 @media (max-width: 1120px) {
-  .kbd-btn { display: none; }
+  .kbd-btn, #accentLabel { display: none; }
+  .accent-cycle-btn { padding: 0 9px; }
 }
 
 @media (max-width: 980px) {
@@ -2324,8 +2485,8 @@ footer {
 @media (max-width: 720px) {
   .nav-inner { padding: 0 12px; gap: 8px; }
   .nav-logo { font-size: 0.98rem; gap: 7px; }
-  .urn-pill, .kbd-btn, .music-vol, #navMusicLabel, #musicVizCanvas { display: none; }
-  .music-nav-btn { padding: 0 9px; }
+  .urn-pill, .kbd-btn, .music-vol, #navMusicLabel, #musicVizCanvas, #accentLabel { display: none; }
+  .music-nav-btn, .accent-cycle-btn { padding: 0 9px; }
   .music-widget {
     bottom: 14px;
     right: 14px;
@@ -2398,6 +2559,11 @@ footer {
         <span>⌘K</span>
       </button>
 
+      <button class="accent-cycle-btn" id="accentCycleBtn" type="button" aria-label="Switch Aurora accent" title="Cycle Aurora Accent Light (Shortcut: A)">
+        <span class="accent-swatch" aria-hidden="true"></span>
+        <span id="accentLabel">Aurora</span>
+      </button>
+
       <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme (Shortcut: T)">
         <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -2457,17 +2623,7 @@ footer {
         <!-- Right Side Micro-Widgets -->
         <div class="hero-side">
           <div class="bento-card hero-identity-tile">
-            <div class="svg-avatar" aria-hidden="true">
-              <svg viewBox="0 0 100 100">
-                <defs>
-                  <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#8b5cf6"/>
-                    <stop offset="50%" stop-color="#06b6d4"/>
-                    <stop offset="100%" stop-color="#10b981"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#heroRingGrad)" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
-              </svg>
+            <div class="hero-portrait-frame">
               <img src="arman.jpg" alt="Md Arman" class="svg-avatar-photo">
             </div>
             <div>
@@ -3087,7 +3243,10 @@ footer {
           <button class="filter-btn" data-filter="dag">DAG &amp; State</button>
           <button class="filter-btn" data-filter="rebase">Rebase &amp; Recovery</button>
         </div>
-        <input type="search" class="pr-search" id="prSearchInput" placeholder="Search Task ID, PR#, or Git command..." aria-label="Search pull requests">
+        <div class="pr-toolbar-right">
+          <button type="button" class="pr-expand-all-btn" id="prExpandAllBtn">Expand All</button>
+          <input type="search" class="pr-search" id="prSearchInput" placeholder="Search Task ID, PR#, or Git command..." aria-label="Search pull requests">
+        </div>
       </div>
 
       <div class="pr-grid" id="prGrid">
@@ -3103,11 +3262,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/100" target="_blank" rel="noopener noreferrer">Make the command example reproducible: Show list of all saved stashes</a></h3>
           <div class="pr-cmd">git stash list</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added start-to-finish setup commands in <code>tips.json</code>, regenerated <code>README.md</code>, and built <code>work/R11-T041/check.py</code> with <code>results.json</code> verifying stash formatting, ref stability, and clean working tree.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Stash examples fail when readers lack tracked/untracked edits; an isolated reproducible setup guarantees identical output across machines and prevents regression.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added start-to-finish setup commands in <code>tips.json</code>, regenerated <code>README.md</code>, and built <code>work/R11-T041/check.py</code> with <code>results.json</code> verifying stash formatting, ref stability, and clean working tree.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Stash examples fail when readers lack tracked/untracked edits; an isolated reproducible setup guarantees identical output across machines and prevents regression.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T041/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T041/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T041/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T041/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3123,11 +3287,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/101" target="_blank" rel="noopener noreferrer">Show the Git state transition: Find common ancestor of two branches</a></h3>
           <div class="pr-cmd">git merge-base &lt;branch-a&gt; &lt;branch-b&gt;</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added a before/after DAG state transition diagram to <code>tips.json</code>, synced <code>README.md</code>, and wrote <code>work/R11-T042/check.py</code> asserting ancestor hash accuracy and zero ref/index mutations.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Clarifies how Git traverses commit parents to find the shared ancestor while proving programmatically that <code>merge-base</code> is strictly read-only.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added a before/after DAG state transition diagram to <code>tips.json</code>, synced <code>README.md</code>, and wrote <code>work/R11-T042/check.py</code> asserting ancestor hash accuracy and zero ref/index mutations.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Clarifies how Git traverses commit parents to find the shared ancestor while proving programmatically that <code>merge-base</code> is strictly read-only.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T042/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T042/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T042/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T042/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3143,11 +3312,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/102" target="_blank" rel="noopener noreferrer">Teach recovery from the operation: Change previous two commits with an interactive rebase</a></h3>
           <div class="pr-cmd">git rebase -i HEAD~2</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added explicit recovery subsections (<code>git rebase --abort</code> and <code>git reset --hard ORIG_HEAD</code>) in <code>tips.json</code>, regenerated <code>README.md</code>, and implemented <code>work/R11-T043/check.py</code> testing reflog rollback.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Interactive rebase rewrites commit SHAs; pairing the command with <code>ORIG_HEAD</code> and reflog recovery prevents accidental commit loss during history edits.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added explicit recovery subsections (<code>git rebase --abort</code> and <code>git reset --hard ORIG_HEAD</code>) in <code>tips.json</code>, regenerated <code>README.md</code>, and implemented <code>work/R11-T043/check.py</code> testing reflog rollback.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Interactive rebase rewrites commit SHAs; pairing the command with <code>ORIG_HEAD</code> and reflog recovery prevents accidental commit loss during history edits.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T043/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T043/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T043/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T043/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3163,11 +3337,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/103" target="_blank" rel="noopener noreferrer">Clarify branch and remote behavior: Adding Remote name</a></h3>
           <div class="pr-cmd">git remote add &lt;name&gt; &lt;url&gt;</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Updated <code>tips.json</code> to document config updates vs branch pointer isolation on branch <code>topic</code>, regenerated <code>README.md</code>, and created <code>work/R11-T044/check.py</code> verifying <code>.git/config</code> and HEAD stability.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Separates local remote configuration from remote-tracking refs, proving <code>remote add</code> does not alter the checked-out branch until fetch/push occurs.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Updated <code>tips.json</code> to document config updates vs branch pointer isolation on branch <code>topic</code>, regenerated <code>README.md</code>, and created <code>work/R11-T044/check.py</code> verifying <code>.git/config</code> and HEAD stability.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Separates local remote configuration from remote-tracking refs, proving <code>remote add</code> does not alter the checked-out branch until fetch/push occurs.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T044/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T044/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T044/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T044/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3183,11 +3362,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/104" target="_blank" rel="noopener noreferrer">Handle paths and quoting accurately: Amend author</a></h3>
           <div class="pr-cmd">git commit --amend --author="Name &lt;email&gt;"</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added spaced and UTF-8 path/author quoting examples in <code>tips.json</code>, rebuilt <code>README.md</code>, and authored <code>work/R11-T045/check.py</code> asserting literal path preservation and metadata replacement.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Unquoted strings break on spaces, angle brackets, and non-ASCII characters in POSIX shells; strict quoting ensures safe CLI parsing without glob expansion.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added spaced and UTF-8 path/author quoting examples in <code>tips.json</code>, rebuilt <code>README.md</code>, and authored <code>work/R11-T045/check.py</code> asserting literal path preservation and metadata replacement.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Unquoted strings break on spaces, angle brackets, and non-ASCII characters in POSIX shells; strict quoting ensures safe CLI parsing without glob expansion.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T045/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T045/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T045/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T045/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3203,11 +3387,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/105" target="_blank" rel="noopener noreferrer">Compare two ways to reach the state: Show how many lines an author contributes</a></h3>
           <div class="pr-cmd">git log --author="&lt;name&gt;" --numstat | awk ...</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added a comparison table (<code>--numstat + awk</code> vs <code>git shortlog -s -n</code>) in <code>tips.json</code>, updated <code>README.md</code>, and implemented <code>work/R11-T046/check.py</code> validating line totals and read-only safety.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Highlights engineering trade-offs between line-level diff scanning and commit-count aggregation so contributors select the right metric for scale and merge commits.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added a comparison table (<code>--numstat + awk</code> vs <code>git shortlog -s -n</code>) in <code>tips.json</code>, updated <code>README.md</code>, and implemented <code>work/R11-T046/check.py</code> validating line totals and read-only safety.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Highlights engineering trade-offs between line-level diff scanning and commit-count aggregation so contributors select the right metric for scale and merge commits.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T046/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T046/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T046/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T046/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3223,11 +3412,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/106" target="_blank" rel="noopener noreferrer">Explain a real command failure: Alias: git undo</a></h3>
           <div class="pr-cmd">git config --global alias.undo "reset --soft HEAD^"</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Documented the root-commit/missing-reflog failure mode and safe alias alternative in <code>tips.json</code>, updated <code>README.md</code>, and created <code>work/R11-T047/check.py</code> capturing error states and branch-safe execution.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> <code>HEAD^</code> fails on initial commits with no parent; explaining failure conditions and safe fallbacks prevents confusing fatal errors in real repositories.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Documented the root-commit/missing-reflog failure mode and safe alias alternative in <code>tips.json</code>, updated <code>README.md</code>, and created <code>work/R11-T047/check.py</code> capturing error states and branch-safe execution.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> <code>HEAD^</code> fails on initial commits with no parent; explaining failure conditions and safe fallbacks prevents confusing fatal errors in real repositories.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T047/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T047/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T047/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T047/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3243,11 +3437,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/107" target="_blank" rel="noopener noreferrer">Make the guide executable as a test: Change a branch base</a></h3>
           <div class="pr-cmd">git rebase --onto &lt;new-base&gt; &lt;old-base&gt; &lt;branch&gt;</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Converted the <code>rebase --onto</code> guide in <code>tips.json</code> into an executable integration scenario, synced <code>README.md</code>, and built <code>work/R11-T048/check.py</code> verifying commit transplantation and branch isolation.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Three-argument <code>rebase --onto</code> is frequently misapplied; making the guide an automated integration test ensures exact commit range selection.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Converted the <code>rebase --onto</code> guide in <code>tips.json</code> into an executable integration scenario, synced <code>README.md</code>, and built <code>work/R11-T048/check.py</code> verifying commit transplantation and branch isolation.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Three-argument <code>rebase --onto</code> is frequently misapplied; making the guide an automated integration test ensures exact commit range selection.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T048/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T048/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T048/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T048/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3263,11 +3462,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/108" target="_blank" rel="noopener noreferrer">State the missing setup explicitly: Send a collection of patches as emails</a></h3>
           <div class="pr-cmd">git format-patch / git send-email</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Added 4 explicit SMTP/MTA prerequisites and verification steps to <code>tips.json</code>, regenerated <code>README.md</code>, and wrote <code>work/R11-T049/check.py</code> validating patch generation and non-destructive dry-run inspection.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Email-based patch workflows fail completely without explicit SMTP host/port/auth setup; surfacing prerequisites removes hidden setup barriers.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Added 4 explicit SMTP/MTA prerequisites and verification steps to <code>tips.json</code>, regenerated <code>README.md</code>, and wrote <code>work/R11-T049/check.py</code> validating patch generation and non-destructive dry-run inspection.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Email-based patch workflows fail completely without explicit SMTP host/port/auth setup; surfacing prerequisites removes hidden setup barriers.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T049/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T049/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T049/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T049/check.py')">Copy</button>
+            </div>
           </div>
         </article>
 
@@ -3283,11 +3487,16 @@ footer {
           </div>
           <h3 class="pr-title"><a href="https://github.com/S-AI-Projects/tips/pull/109" target="_blank" rel="noopener noreferrer">Add a prediction-and-verification exercise: See commit history for just the current branch</a></h3>
           <div class="pr-cmd">git cherry -v master</div>
-          <p class="pr-detail-block"><strong>Code Modifications:</strong> Authored a worked prediction-and-verification exercise explaining <code>+</code> vs <code>-</code> patch-ID markers in <code>tips.json</code>, synced <code>README.md</code>, and built <code>work/R11-T050/check.py</code> asserting cherry output and ref immutability.</p>
-          <p class="pr-detail-block"><strong>Technical Rationale:</strong> Developers often confuse commit hashes with patch-IDs; a guided prediction exercise builds an accurate mental model of upstream-equivalent commits.</p>
+          <div class="pr-details">
+            <p class="pr-detail-block"><strong>Code Modifications:</strong> Authored a worked prediction-and-verification exercise explaining <code>+</code> vs <code>-</code> patch-ID markers in <code>tips.json</code>, synced <code>README.md</code>, and built <code>work/R11-T050/check.py</code> asserting cherry output and ref immutability.</p>
+            <p class="pr-detail-block"><strong>Technical Rationale:</strong> Developers often confuse commit hashes with patch-IDs; a guided prediction exercise builds an accurate mental model of upstream-equivalent commits.</p>
+          </div>
           <div class="pr-footer">
-            <code class="mono" style="font-size:.72rem;color:var(--text-3)">python3 work/R11-T050/check.py</code>
-            <button class="copy-cmd-btn" onclick="copyText('python3 work/R11-T050/check.py')">Copy Check</button>
+            <code class="mono" style="font-size:.7rem;color:var(--text-3)">python3 work/R11-T050/check.py</code>
+            <div class="pr-footer-btns">
+              <button type="button" class="copy-cmd-btn pr-toggle-btn">Details ▾</button>
+              <button type="button" class="copy-cmd-btn" onclick="copyText('python3 work/R11-T050/check.py')">Copy</button>
+            </div>
           </div>
         </article>
       </div>
@@ -3513,12 +3722,33 @@ document.documentElement.classList.add('js-ready');
   window.addEventListener('load', () => setTimeout(hidePreloader, 520));
   setTimeout(hidePreloader, 1100);
 
-  // 1. Unified Theme Toggle (Cosmic Obsidian Dark / Crisp Light)
+  // 1. Aurora Accent Light & Dark/Light Mode Switcher
   const html = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('arman-portfolio-theme') || 'dark';
   html.setAttribute('data-theme', savedTheme);
-  html.removeAttribute('data-accent');
+
+  const ACCENTS = [
+    { id: 'aurora', label: 'Aurora', dot: '139, 92, 246', line: '6, 182, 212', sparks: ['#8b5cf6', '#06b6d4', '#10b981', '#a78bfa'] },
+    { id: 'cyan', label: 'Cyber', dot: '6, 182, 212', line: '59, 130, 246', sparks: ['#06b6d4', '#38bdf8', '#3b82f6', '#10b981'] },
+    { id: 'emerald', label: 'Emerald', dot: '16, 185, 129', line: '6, 182, 212', sparks: ['#10b981', '#34d399', '#06b6d4', '#6ee7b7'] },
+    { id: 'amber', label: 'Solar', dot: '245, 158, 11', line: '251, 113, 133', sparks: ['#f59e0b', '#fb7185', '#fbbf24', '#10b981'] }
+  ];
+  let accentIdx = Math.max(0, ACCENTS.findIndex((a) => a.id === localStorage.getItem('arman-portfolio-accent')));
+  const accentBtn = document.getElementById('accentCycleBtn');
+  const accentLabel = document.getElementById('accentLabel');
+
+  function applyAccent(idx, announce) {
+    accentIdx = idx % ACCENTS.length;
+    const preset = ACCENTS[accentIdx];
+    if (preset.id === 'aurora') html.removeAttribute('data-accent');
+    else html.setAttribute('data-accent', preset.id);
+    if (accentLabel) accentLabel.textContent = preset.label;
+    localStorage.setItem('arman-portfolio-accent', preset.id);
+    if (announce && window.showToast) window.showToast('Aurora Light: ' + preset.label);
+  }
+  applyAccent(accentIdx, false);
+  if (accentBtn) accentBtn.addEventListener('click', () => applyAccent(accentIdx + 1, true));
 
   function toggleTheme() {
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -3573,7 +3803,7 @@ document.documentElement.classList.add('js-ready');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reducedMotion) {
     document.addEventListener('click', (e) => {
-      const colors = ['#8b5cf6', '#06b6d4', '#10b981', '#a78bfa'];
+      const colors = ACCENTS[accentIdx].sparks;
       for (let i = 0; i < 6; i++) {
         const spark = document.createElement('span');
         spark.className = 'click-spark';
@@ -3769,19 +3999,43 @@ document.documentElement.classList.add('js-ready');
     });
   });
 
-  // 8. PR Filter & Search
+  // 8. PR Filter, Search & Compact Accordion Toggle
   const filterBtns = document.querySelectorAll('#prFilterGroup .filter-btn');
   const searchInput = document.getElementById('prSearchInput');
   const prCards = document.querySelectorAll('.pr-card');
+  const prExpandAllBtn = document.getElementById('prExpandAllBtn');
   let activeFilter = 'all';
+  let allExpanded = false;
 
   function filterPRs() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
     prCards.forEach((card) => {
       const cat = card.getAttribute('data-cat') || '';
       const matchesCat = activeFilter === 'all' || cat === activeFilter;
-      const matchesQ = !q || card.innerText.toLowerCase().includes(q);
+      const matchesQ = !q || card.textContent.toLowerCase().includes(q);
       card.style.display = (matchesCat && matchesQ) ? 'flex' : 'none';
+    });
+  }
+
+  prCards.forEach((card) => {
+    const toggleBtn = card.querySelector('.pr-toggle-btn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const expanded = card.classList.toggle('expanded');
+        toggleBtn.textContent = expanded ? 'Hide ▴' : 'Details ▾';
+      });
+    }
+  });
+
+  if (prExpandAllBtn) {
+    prExpandAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      prCards.forEach((card) => {
+        card.classList.toggle('expanded', allExpanded);
+        const btn = card.querySelector('.pr-toggle-btn');
+        if (btn) btn.textContent = allExpanded ? 'Hide ▴' : 'Details ▾';
+      });
+      prExpandAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
     });
   }
 
@@ -3828,8 +4082,9 @@ document.documentElement.classList.add('js-ready');
       tick += 0.025;
       ctx.clearRect(0, 0, w, h);
       const isLight = html.getAttribute('data-theme') === 'light';
-      const dotRGB = isLight ? '109, 40, 217' : '139, 92, 246';
-      const lineRGB = isLight ? '8, 145, 178' : '6, 182, 212';
+      const preset = ACCENTS[accentIdx];
+      const dotRGB = preset.dot;
+      const lineRGB = preset.line;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -4184,6 +4439,7 @@ document.documentElement.classList.add('js-ready');
   const COMMANDS = [
     { label: '🎵 Toggle Ambient Music (Play / Pause)', hint: 'Shortcut: M', run: () => toggleMusic() },
     { label: '⏭️ Switch Music Track (4 Tracks)', hint: 'Next Track', run: () => nextTrack() },
+    { label: '✨ Cycle Aurora Light (Aurora / Cyber / Emerald / Solar)', hint: 'Shortcut: A', run: () => applyAccent(accentIdx + 1, true) },
     { label: '🌗 Toggle Dark / Light Theme', hint: 'Shortcut: T', run: () => toggleTheme() },
     { label: '📋 Copy Email (gvtd6485@gmail.com)', hint: 'Clipboard', run: () => window.copyText('gvtd6485@gmail.com') },
     { label: '🎯 Go to Focus Areas', hint: '#focus', run: () => location.hash = '#focus' },
@@ -4252,6 +4508,7 @@ document.documentElement.classList.add('js-ready');
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key.toLowerCase() === 'm') toggleMusic();
     if (e.key.toLowerCase() === 't') toggleTheme();
+    if (e.key.toLowerCase() === 'a') applyAccent(accentIdx + 1, true);
   });
 })();
 
