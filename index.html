@@ -2011,8 +2011,8 @@ footer {
 
 .hero-portrait-frame {
   position: relative;
-  width: 68px;
-  height: 118px;
+  width: 78px;
+  height: 96px;
   border-radius: 14px;
   padding: 2.5px;
   background: var(--grad);
@@ -2025,22 +2025,21 @@ footer {
   width: 100%;
   height: 100%;
   border-radius: 11.5px;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center 14%;
   display: block;
-  background: #0a0c14;
+  background: var(--bg-elevated);
   transition: transform 0.35s ease;
 }
 
 .hero-identity-tile:hover .svg-avatar-photo {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .profile-portrait-wrap {
   position: relative;
   width: 100%;
-  height: 360px;
-  padding: 12px;
+  height: 345px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-accent);
@@ -2048,24 +2047,11 @@ footer {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
 }
 
-.profile-portrait-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('arman.jpg') center/cover no-repeat;
-  filter: blur(26px) saturate(1.15) brightness(0.38);
-  transform: scale(1.18);
-  z-index: 0;
-}
-
 .profile-portrait-img {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 14%;
   display: block;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2670,7 +2656,7 @@ footer {
               <div class="term-line"><span class="term-prompt">arman@nst-pune:~$</span> whoami</div>
               <div class="term-line term-ok">Md Arman — B.Tech CSE (AI/ML) @ NST Pune (2026–2030)</div>
               <div class="term-line"><span class="term-prompt">arman@nst-pune:~$</span> status --portfolio</div>
-              <div class="term-line">✓ 10 S&amp;AI PRs (#100–#109) verified • PulseLPU live • MiniGit</div>
+              <div class="term-line">✓ 10 S&amp;AI PRs (#100–#109) • PulseLPU • AuraVox TTS • MiniGit</div>
               <div class="term-line term-accent">Click any command below to inspect live details ↓</div>
             </div>
             <div class="term-cmd-bar">
@@ -2703,7 +2689,7 @@ footer {
         <div class="bento-card stat-tile reveal">
           <div class="stat-icon">🚀</div>
           <div>
-            <div class="stat-num"><span class="count-up" data-target="3" data-suffix=" Apps">3 Apps</span></div>
+            <div class="stat-num"><span class="count-up" data-target="4" data-suffix=" Builds">4 Builds</span></div>
             <div class="stat-lbl">Deployed &amp; Open-Source</div>
           </div>
         </div>
@@ -2943,12 +2929,13 @@ footer {
 
             <div class="skill-row">
               <div class="skill-row-top">
-                <span class="skill-name">REST APIs, Groq LPU &amp; Whisper</span>
+                <span class="skill-name">REST APIs, Groq LPU, Whisper &amp; TTS</span>
                 <span class="skill-tag">AI Integration</span>
               </div>
-              <p class="skill-detail">Real-time streaming inference, TTFT/T/s telemetry, chain-of-thought parsing, and audio transcription.</p>
+              <p class="skill-detail">Real-time LLM streaming, TTFT/T/s telemetry, Whisper transcription, and neural/DSP speech synthesis.</p>
               <div class="skill-proof-links">
                 <a href="https://llm-snai-project.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">Live PulseLPU ↗</a>
+                <a href="https://auravox-tts-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">Live AuraVox TTS ↗</a>
                 <a href="https://github.com/gvtd6485-creator/LLM-SnAI-Project" target="_blank" rel="noopener noreferrer" class="proof-link">Source Repo ↗</a>
               </div>
             </div>
@@ -3050,6 +3037,7 @@ footer {
               <p class="skill-detail">CLI-driven production deployments and public URL verification for web apps and portfolio.</p>
               <div class="skill-proof-links">
                 <a href="https://llm-snai-project.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">PulseLPU Live ↗</a>
+                <a href="https://auravox-tts-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">AuraVox TTS Live ↗</a>
                 <a href="https://portfolio-nu-taupe-7pjzzq1wqr.vercel.app" target="_blank" rel="noopener noreferrer" class="proof-link">Portfolio Live ↗</a>
               </div>
             </div>
@@ -3070,7 +3058,7 @@ footer {
           <h2 class="section-title">Featured Technical Projects</h2>
           <p class="section-subtitle">Detailed architectural breakdowns covering problem scope, solution design, stack, individual role, and repositories.</p>
         </div>
-        <span class="rubric-pill">Section 3 • 3 Full Projects + Source</span>
+        <span class="rubric-pill">Section 3 • 4 Projects + Source</span>
       </div>
 
       <div class="projects-stack">
@@ -3122,11 +3110,60 @@ footer {
           </div>
         </article>
 
-        <!-- Project 2: S&AI Automated Verification Engine -->
+        <!-- Project 2: AuraVox AI Neural TTS Studio -->
         <article class="bento-card project-card reveal">
           <div class="project-header">
             <div>
-              <div class="project-kicker">Project 02 • Open-Source Automation &amp; QA</div>
+              <div class="project-kicker">Project 02 • AI Speech &amp; Acoustic DSP Studio</div>
+              <h3 class="project-name">AuraVox AI — Neural TTS &amp; Acoustic Studio</h3>
+            </div>
+            <div class="project-actions">
+              <a href="https://auravox-tts-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 14px;font-size:.82rem">🎙️ Live Demo</a>
+              <a href="https://github.com/gvtd6485-creator/auravox-tts-ai" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding:8px 14px;font-size:.82rem">Source Code (GitHub) ↗</a>
+            </div>
+          </div>
+
+          <div class="project-grid">
+            <div class="project-block">
+              <h4>Problem Statement</h4>
+              <p>Typical TTS demos hide how text normalization, grapheme-to-phoneme conversion, and prosody affect speech—and lack emotion shaping, multi-speaker dialogue, voice filtering, or usable exports.</p>
+            </div>
+            <div class="project-block">
+              <h4>Solution Architecture</h4>
+              <p>Built an interactive 5-stage glass-box TTS studio combining a searchable 200+ Neural Voice Explorer (with A/B voice compare &amp; dialogue mode) and a custom <code>22,050 Hz</code> multi-timbre DSP vocoder with warmth, reverb &amp; vibrato FX.</p>
+            </div>
+            <div class="project-block">
+              <h4>5-Stage Acoustic Pipeline</h4>
+              <p>Live NLP normalization (currencies <code>$</code>/<code>₹</code>, URLs, dates), ARPAbet ↔ IPA G2P transcription with custom pronunciation lexicon, F0 pitch contour &amp; duration planning, hoverable 80-band Mel-spectrogram, and click-to-seek waveform.</p>
+            </div>
+            <div class="project-block">
+              <h4>Studio Features &amp; Exports</h4>
+              <p>6 emotion delivery presets, 3,000-char scripts with <code>[pause]</code> &amp; <code>*emphasis*</code> tags, persistent session history, and one-click 16-bit <strong>WAV</strong>, <strong>SRT subtitles</strong>, and <strong>JSON</strong> pipeline downloads.</p>
+            </div>
+          </div>
+
+          <div class="project-footer">
+            <div class="tech-row">
+              <span class="tech-chip">HTML5 &amp; CSS3</span>
+              <span class="tech-chip">Web Speech API</span>
+              <span class="tech-chip">Web Audio DSP</span>
+              <span class="tech-chip">Canvas 2D</span>
+              <span class="tech-chip">ARPAbet / IPA</span>
+              <span class="tech-chip">Vercel</span>
+            </div>
+            <div class="skill-proof-links">
+              <a href="https://github.com/gvtd6485-creator/auravox-tts-ai/blob/main/index.html" target="_blank" rel="noopener noreferrer" class="proof-link">index.html ↗</a>
+              <a href="https://github.com/gvtd6485-creator/auravox-tts-ai/blob/main/style.css" target="_blank" rel="noopener noreferrer" class="proof-link">style.css ↗</a>
+              <a href="https://github.com/gvtd6485-creator/auravox-tts-ai/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="proof-link">README.md ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: S&AI Automated Verification Engine -->
+        <article class="bento-card project-card reveal">
+          <div class="project-header">
+            <div>
+              <div class="project-kicker">Project 03 • Open-Source Automation &amp; QA</div>
               <h3 class="project-name">S&amp;AI Git Tips Verification Suite (10 PRs)</h3>
             </div>
             <div class="project-actions">
@@ -3175,7 +3212,7 @@ footer {
         <article class="bento-card project-card reveal">
           <div class="project-header">
             <div>
-              <div class="project-kicker">Project 03 • Systems &amp; Version Control</div>
+              <div class="project-kicker">Project 04 • Systems &amp; Version Control</div>
               <h3 class="project-name">MiniGit — Git Concepts Implemented in Python</h3>
             </div>
             <div class="project-actions">
@@ -4532,8 +4569,9 @@ const TERM_RESPONSES = {
   projects: [
     ['prompt', 'ls -la ~/projects'],
     ['accent', '1. PulseLPU   -> github.com/gvtd6485-creator/LLM-SnAI-Project'],
-    ['accent', '2. S&AI PRs   -> github.com/gvtd6485-creator/tips (10 PRs #100-#109)'],
-    ['accent', '3. MiniGit    -> github.com/ankushbisht01/minigit (Python SHA-1/zlib)']
+    ['accent', '2. AuraVox AI -> https://auravox-tts-ai.vercel.app (Neural TTS + DSP)'],
+    ['accent', '3. S&AI PRs   -> github.com/gvtd6485-creator/tips (10 PRs #100-#109)'],
+    ['accent', '4. MiniGit    -> github.com/ankushbisht01/minigit (Python SHA-1/zlib)']
   ],
   prs: [
     ['prompt', 'gh search prs --author gvtd6485-creator'],
